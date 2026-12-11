@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use mitocheck, please cite it as below."
+title: "mitocheck: check the protein-gene content and annotation of plant mitochondrial genomes"
+version: 0.1.0
+date-released: 2026-12-11
+license: MIT
+repository-code: "https://github.com/MrGhost-Aymen/mitocheck"
+url: "https://orgenomics.org"
+authors:
+  - family-names: Ouamou
+    given-names: Aymen
+    email: ouamoa@gmail.com
+    affiliation: "Mohammed VI University of Sciences and Health (UM6SS), Casablanca, Morocco"
+keywords:
+  - plant mitochondrial genome
+  - genome annotation
+  - gene loss
+  - bioinformatics

@@ -1,0 +1,133 @@
+genome_id	organism	gene	status	category	coverage	positives	frameshifts	stops	plastid_like_frac	loci	compared_to	relatives_n	relatives_working_frac	annotated_cds_check	issue_level	issue
+PZ868105.1	Artemisia herba-alba	atp1	annotated_intact	present, annotated	1.000	0.974	0	0	0.00	PZ868105.1:89697-91223:-	family:Asteraceae	74	1.000			
+PZ868105.1	Artemisia herba-alba	atp4	annotated_intact	present, annotated	1.000	0.932	0	0	0.00	PZ868105.1:31251-31843:+	family:Asteraceae	74	1.000			
+PZ868105.1	Artemisia herba-alba	atp6	annotated_intact	present, annotated	1.000	0.939	0	0	0.00	PZ868105.1:80745-81533:+	family:Asteraceae	74	1.000			
+PZ868105.1	Artemisia herba-alba	atp8	annotated_intact	present, annotated	1.000	1.000	0	0	0.00	PZ868105.1:162167-162643:+	family:Asteraceae	74	1.000			
+PZ868105.1	Artemisia herba-alba	atp9	annotated_intact	present, annotated	1.000	0.951	0	0	0.00	PZ868105.1:140813-141058:-	family:Asteraceae	74	0.986			
+PZ868105.1	Artemisia herba-alba	ccmB	annotated_intact	present, annotated	1.000	0.951	0	0	0.00	PZ868105.1:43038-43655:-	family:Asteraceae	74	1.000			
+PZ868105.1	Artemisia herba-alba	ccmC	annotated_intact	present, annotated	1.000	0.968	0	0	0.00	PZ868105.1:32023-32772:+	family:Asteraceae	74	1.000			
+PZ868105.1	Artemisia herba-alba	ccmFc	annotated_disrupted	present, annotated	1.000	0.897	1	1	0.00	PZ868105.1:10530-12977:+	family:Asteraceae	74	0.973	clean; 439 aa, 0.98 of reference		
+PZ868105.1	Artemisia herba-alba	ccmFn	annotated_intact	present, annotated	1.000	0.872	0	0	0.00	PZ868105.1:102500-104150:+	family:Asteraceae	74	1.000			
+PZ868105.1	Artemisia herba-alba	cob	annotated_intact	present, annotated	1.000	0.997	0	0	0.00	PZ868105.1:14837-16009:-	family:Asteraceae	74	0.986			
+PZ868105.1	Artemisia herba-alba	cox1	annotated_intact	present, annotated	1.000	0.987	0	0	0.00	PZ868105.1:175344-176924:+	family:Asteraceae	74	1.000			
+PZ868105.1	Artemisia herba-alba	cox2	annotated_intact	present, annotated	1.000	0.965	0	0	0.00	PZ868105.1:62759-66448:+	family:Asteraceae	74	1.000			
+PZ868105.1	Artemisia herba-alba	cox3	annotated_intact	present, annotated	1.000	0.981	0	0	0.00	PZ868105.1:163218-164012:+	family:Asteraceae	74	1.000			
+PZ868105.1	Artemisia herba-alba	matR	annotated_intact	present, annotated	1.000	0.995	0	0	0.00	PZ868105.1:5412-7376:+	family:Asteraceae	74	1.000			
+PZ868105.1	Artemisia herba-alba	mttB	annotated_intact	present, annotated	1.000	0.989	0	0	0.00	PZ868105.1:145977-147238:-	family:Asteraceae	74	0.973			
+PZ868105.1	Artemisia herba-alba	nad1	annotated_intact	present, annotated	1.000	0.979	0	0	0.00	PZ868105.1:20060-20446:-;PZ868105.1:68618-69694:+;PZ868105.1:4685-8398:+	family:Asteraceae	74	0.959			
+PZ868105.1	Artemisia herba-alba	nad2	annotated_intact	present, annotated	1.000	0.996	0	0	0.00	PZ868105.1:52433-54185:-;PZ868105.1:197202-201364:-	family:Asteraceae	74	0.973			
+PZ868105.1	Artemisia herba-alba	nad3	annotated_intact	present, annotated	1.000	0.983	0	0	0.00	PZ868105.1:2927-3280:-	family:Asteraceae	74	1.000			
+PZ868105.1	Artemisia herba-alba	nad4	annotated_intact	present, annotated	1.000	0.962	0	0	0.00	PZ868105.1:150800-153708:-	family:Asteraceae	74	1.000			
+PZ868105.1	Artemisia herba-alba	nad4L	annotated_intact	present, annotated	1.000	0.990	0	0	0.00	PZ868105.1:30767-31066:+	family:Asteraceae	74	1.000			
+PZ868105.1	Artemisia herba-alba	nad5	annotated_disrupted	present, annotated	1.000	0.987	2	0	0.00	PZ868105.1:56498-140490:-	family:Asteraceae	74	0.986	clean; 670 aa, 1.00 of reference		
+PZ868105.1	Artemisia herba-alba	nad6	annotated_intact	present, annotated	1.000	0.956	0	0	0.00	PZ868105.1:46136-46750:+	family:Asteraceae	74	1.000			
+PZ868105.1	Artemisia herba-alba	nad7	annotated_intact	present, annotated	1.000	0.980	0	0	0.00	PZ868105.1:95845-102248:+	family:Asteraceae	74	1.000			
+PZ868105.1	Artemisia herba-alba	nad9	annotated_intact	present, annotated	1.000	0.974	0	0	0.00	PZ868105.1:36289-36858:-	family:Asteraceae	74	1.000			
+PZ868105.1	Artemisia herba-alba	rpl2	absent	absent	0.000	0.000	0	0	0		family:Asteraceae	74	0.000			
+PZ868105.1	Artemisia herba-alba	rpl5	annotated_intact	present, annotated	1.000	0.995	0	0	0.00	PZ868105.1:134218-134778:+	family:Asteraceae	74	0.986			
+PZ868105.1	Artemisia herba-alba	rpl10	annotated_intact	present, annotated	1.000	1.000	0	0	0.00	PZ868105.1:42235-42720:+	family:Asteraceae	74	1.000			
+PZ868105.1	Artemisia herba-alba	rpl16	unannotated_pseudogene	pseudogene or fragment	1.000	0.959	2	0	0.00	PZ868105.1:169135-169641:-	family:Asteraceae	74	0.608			
+PZ868105.1	Artemisia herba-alba	rps1	unannotated_pseudogene	pseudogene or fragment	0.921	0.667	2	0	0.00	PZ868105.1:71053-71471:+	family:Asteraceae	74	0.270			
+PZ868105.1	Artemisia herba-alba	rps2	absent	absent	0.109	0.750	0	0	0.00	PZ868105.1:116440-116538:-	family:Asteraceae	74	0.000			
+PZ868105.1	Artemisia herba-alba	rps3	annotated_intact	present, annotated	1.000	0.929	0	0	0.00	PZ868105.1:169535-172978:-	family:Asteraceae	74	0.986			
+PZ868105.1	Artemisia herba-alba	rps4	annotated_intact	present, annotated	1.000	0.958	0	0	0.00	PZ868105.1:184037-185020:-	family:Asteraceae	74	0.986			
+PZ868105.1	Artemisia herba-alba	rps7	absent	absent	0.000	0.000	0	0	0		family:Asteraceae	74	0.014			
+PZ868105.1	Artemisia herba-alba	rps10	absent	absent	0.076	1.000	0	0	0.00	PZ868105.1:95878-95904:-	family:Asteraceae	74	0.014			
+PZ868105.1	Artemisia herba-alba	rps11	absent	absent	0.186	0.591	0	0	0.00	PZ868105.1:86677-86742:+	family:Asteraceae	74	0.027			
+PZ868105.1	Artemisia herba-alba	rps12	annotated_intact	present, annotated	1.000	1.000	0	0	0.00	PZ868105.1:2496-2870:-	family:Asteraceae	74	1.000			
+PZ868105.1	Artemisia herba-alba	rps13	annotated_intact	present, annotated	1.000	0.983	0	0	0.00	PZ868105.1:67430-67777:+	family:Asteraceae	74	0.986			
+PZ868105.1	Artemisia herba-alba	rps14	unannotated_pseudogene	pseudogene or fragment	1.000	0.471	1	0	0.00	PZ868105.1:134783-134949:+	family:Asteraceae	74	0.432			
+PZ868105.1	Artemisia herba-alba	rps19	annotated_disrupted	present, annotated (check)	1.000	0.910	1	1	0.00	PZ868105.1:172944-173270:-	family:Asteraceae	74	0.203	somewhat short; 68 aa, 0.72 of reference	CHECK	Annotated CDS is a clean ORF but somewhat short (72% of the typical protein length): check the start and end
+PZ868105.1	Artemisia herba-alba	sdh3	absent	absent	0.136	1.000	0	0	0.00	PZ868105.1:170767-170814:-	family:Asteraceae	74	0.014			
+PZ868105.1	Artemisia herba-alba	sdh4	annotated_intact	present, annotated	1.000	0.966	0	0	0.00	PZ868105.1:163943-164389:+	family:Asteraceae	74	0.595			
+PZ868105.1	Artemisia herba-alba	rpl6	absent	absent	0.000	0.000	0	0	0		family:Asteraceae	74	0.000			
+PZ868105.1	Artemisia herba-alba	rps8	absent	absent	0.105	0.688	0	0	0.00	PZ868105.1:130-177:+	family:Asteraceae	74	0.014			
+PZ868105.1	Artemisia herba-alba	rtl	absent	absent	0.000	0.000	0	0	0		family:Asteraceae	74	0.000			
+PZ868106.1	Quercus bumelioides	atp1	annotated_intact	present, annotated	1.000	0.986	0	0	0.00	PZ868106.1:158783-160309:+	family:Fagaceae	17	1.000			
+PZ868106.1	Quercus bumelioides	atp4	annotated_intact	present, annotated	1.000	0.980	0	0	0.00	PZ868106.1:94047-94640:+	family:Fagaceae	17	1.000			
+PZ868106.1	Quercus bumelioides	atp6	annotated_intact	present, annotated	1.000	0.936	0	0	0.00	PZ868106.1:118791-119585:+	family:Fagaceae	17	1.000			
+PZ868106.1	Quercus bumelioides	atp8	annotated_intact	present, annotated	1.000	0.975	0	0	0.00	PZ868106.1:346314-346790:-	family:Fagaceae	17	1.000			
+PZ868106.1	Quercus bumelioides	atp9	annotated_intact	present, annotated	1.000	1.000	0	0	0.00	PZ868106.1:391504-391725:-	family:Fagaceae	17	0.941			
+PZ868106.1	Quercus bumelioides	ccmB	annotated_intact	present, annotated	1.000	0.985	0	0	0.00	PZ868106.1:161464-162081:-	family:Fagaceae	17	1.000			
+PZ868106.1	Quercus bumelioides	ccmC	annotated_intact	present, annotated	1.000	0.952	0	0	0.00	PZ868106.1:241507-242256:-	family:Fagaceae	17	1.000			
+PZ868106.1	Quercus bumelioides	ccmFc	annotated_disrupted	present, annotated	1.000	0.903	1	0	0.00	PZ868106.1:263417-265876:-	family:Fagaceae	17	1.000	clean; 439 aa, 0.98 of reference		
+PZ868106.1	Quercus bumelioides	ccmFn	annotated_intact	present, annotated	1.000	0.981	0	0	0.00	PZ868106.1:169894-171621:+	family:Fagaceae	17	1.000			
+PZ868106.1	Quercus bumelioides	cob	annotated_intact	present, annotated	1.000	0.980	0	0	0.00	PZ868106.1:106003-107181:+	family:Fagaceae	17	1.000			
+PZ868106.1	Quercus bumelioides	cox1	annotated_intact	present, annotated	1.000	0.989	0	0	0.00	PZ868106.1:53894-55474:+	family:Fagaceae	17	1.000			
+PZ868106.1	Quercus bumelioides	cox2	annotated_intact	present, annotated	1.000	0.973	0	0	0.00	PZ868106.1:376601-377380:-	family:Fagaceae	17	1.000			
+PZ868106.1	Quercus bumelioides	cox3	annotated_intact	present, annotated	1.000	0.981	0	0	0.00	PZ868106.1:344902-345696:-	family:Fagaceae	17	1.000			
+PZ868106.1	Quercus bumelioides	matR	annotated_intact	present, annotated	1.000	0.988	0	0	0.00	PZ868106.1:65048-67012:-	family:Fagaceae	17	1.000			
+PZ868106.1	Quercus bumelioides	mttB	annotated_intact	present, annotated	1.000	0.954	0	0	0.00	PZ868106.1:255369-256154:+	family:Fagaceae	17	0.941			
+PZ868106.1	Quercus bumelioides	nad1	annotated_intact	present, annotated	1.000	0.828	0	0	0.00	PZ868106.1:64207-288510:-	family:Fagaceae	17	1.000			
+PZ868106.1	Quercus bumelioides	nad2	annotated_intact	present, annotated	1.000	0.982	0	0	0.00	PZ868106.1:79168-151344:+	family:Fagaceae	17	1.000			
+PZ868106.1	Quercus bumelioides	nad3	annotated_intact	present, annotated	1.000	0.966	0	0	0.00	PZ868106.1:306070-306423:-	family:Fagaceae	17	1.000			
+PZ868106.1	Quercus bumelioides	nad4	annotated_intact	present, annotated	1.000	0.988	0	0	0.00	PZ868106.1:226449-235017:-	family:Fagaceae	17	1.000			
+PZ868106.1	Quercus bumelioides	nad4L	annotated_intact	present, annotated	1.000	0.960	0	0	0.00	PZ868106.1:93559-93858:+	family:Fagaceae	17	1.000			
+PZ868106.1	Quercus bumelioides	nad5	annotated_intact	present, annotated	1.000	0.949	1	0	0.00	PZ868106.1:182962-321781:+	family:Fagaceae	17	1.000			
+PZ868106.1	Quercus bumelioides	nad6	annotated_intact	present, annotated	1.000	1.000	0	0	0.00	PZ868106.1:12630-13244:+	family:Fagaceae	17	1.000			
+PZ868106.1	Quercus bumelioides	nad7	annotated_intact	present, annotated	1.000	0.975	0	0	0.00	PZ868106.1:213184-219333:-	family:Fagaceae	17	1.000			
+PZ868106.1	Quercus bumelioides	nad9	annotated_intact	present, annotated	1.000	0.979	0	0	0.00	PZ868106.1:278120-278689:+	family:Fagaceae	17	1.000			
+PZ868106.1	Quercus bumelioides	rpl2	annotated_disrupted	present, annotated (check)	1.000	0.819	0	2	0.00	PZ868106.1:128658-129551:+;PZ868106.1:242570-243232:-	family:Fagaceae	17	0.941	short; 298 aa, 0.66 of reference	CHECK	Annotated CDS is a short ORF (66% of the typical protein length): it may be a truncated gene or a pseudogene (some genes, such as eudicot rpl2, are naturally truncated)
+PZ868106.1	Quercus bumelioides	rpl5	annotated_intact	present, annotated	1.000	0.955	0	0	0.00	PZ868106.1:103810-104403:+	family:Fagaceae	17	1.000			
+PZ868106.1	Quercus bumelioides	rpl10	annotated_intact	present, annotated	1.000	0.988	0	0	0.00	PZ868106.1:160662-161147:+	family:Fagaceae	17	1.000			
+PZ868106.1	Quercus bumelioides	rpl16	annotated_disrupted	present, annotated	1.000	0.951	0	1	0.00	PZ868106.1:268785-269339:-	family:Fagaceae	17	0.882	clean; 144 aa, 0.91 of reference		
+PZ868106.1	Quercus bumelioides	rps1	annotated_intact	present, annotated	1.000	0.975	0	0	0.00	PZ868106.1:208859-209464:+	family:Fagaceae	17	1.000			
+PZ868106.1	Quercus bumelioides	rps2	absent	absent	0.076	0.722	0	0	0.00	PZ868106.1:87164-87217:-	family:Fagaceae	17	0.000			
+PZ868106.1	Quercus bumelioides	rps3	annotated_intact	present, annotated	1.000	0.954	0	0	0.00	PZ868106.1:269191-272535:-	family:Fagaceae	17	1.000			
+PZ868106.1	Quercus bumelioides	rps4	annotated_intact	present, annotated	1.000	0.963	0	0	0.00	PZ868106.1:11021-12064:+	family:Fagaceae	17	1.000			
+PZ868106.1	Quercus bumelioides	rps7	absent	absent	0.191	0.523	0	0	0.00	PZ868106.1:95151-95258:+	family:Fagaceae	17	0.000			
+PZ868106.1	Quercus bumelioides	rps10	annotated_intact	present, annotated	1.000	0.947	1	0	0.00	PZ868106.1:52414-53674:+	family:Fagaceae	17	0.941			
+PZ868106.1	Quercus bumelioides	rps11	absent	absent	0.173	0.567	0	0	0.00	PZ868106.1:85405-85503:+	family:Fagaceae	17	0.000			
+PZ868106.1	Quercus bumelioides	rps12	annotated_intact	present, annotated	1.000	0.984	0	0	0.00	PZ868106.1:305644-306018:-	family:Fagaceae	17	1.000			
+PZ868106.1	Quercus bumelioides	rps13	absent	absent	0.216	0.846	0	0	0.00	PZ868106.1:11054-11095:+;PZ868106.1:50096-50131:+	family:Fagaceae	17	0.000			
+PZ868106.1	Quercus bumelioides	rps14	unannotated_pseudogene	pseudogene or fragment	1.000	0.935	2	0	0.00	PZ868106.1:104348-104671:+	family:Fagaceae	17	0.059			
+PZ868106.1	Quercus bumelioides	rps19	annotated_intact	present, annotated	1.000	0.991	0	0	0.00	PZ868106.1:272501-272833:-	family:Fagaceae	17	1.000			
+PZ868106.1	Quercus bumelioides	sdh3	annotated_intact	present, annotated	1.000	1.000	0	0	0.00	PZ868106.1:78195-78518:+	family:Fagaceae	17	1.000			
+PZ868106.1	Quercus bumelioides	sdh4	annotated_intact	present, annotated	1.000	0.958	0	0	0.00	PZ868106.1:344540-344971:-	family:Fagaceae	17	1.000			
+PZ868106.1	Quercus bumelioides	rpl6	absent	absent	0.000	0.000	0	0	0		family:Fagaceae	17	0.000			
+PZ868106.1	Quercus bumelioides	rps8	absent	absent	0.086	0.769	0	0	0.00	PZ868106.1:316744-316782:+	family:Fagaceae	17	0.000			
+PZ868106.1	Quercus bumelioides	rtl	absent	absent	0.286	0.510	0	0	0.00	PZ868106.1:39560-67015:-	family:Fagaceae	17	0.000			
+NC_001660.1	Marchantia paleacea	atp1	annotated_intact	present, annotated	1.000	0.963	0	0	0.00	NC_001660.1:113560-121305:+	order:Marchantiales	6	1.000			
+NC_001660.1	Marchantia paleacea	atp4	annotated_intact	present, annotated	1.000	0.978	0	0	0.00	NC_001660.1:144588-145136:-	order:Marchantiales	6	1.000			
+NC_001660.1	Marchantia paleacea	atp6	annotated_intact	present, annotated	1.000	0.956	0	0	0.00	NC_001660.1:24721-25476:+	order:Marchantiales	6	1.000			
+NC_001660.1	Marchantia paleacea	atp8	annotated_intact	present, annotated	1.000	0.994	0	0	0.00	NC_001660.1:72406-72921:+	order:Marchantiales	6	1.000			
+NC_001660.1	Marchantia paleacea	atp9	annotated_intact	present, annotated	1.000	1.000	0	0	0.00	NC_001660.1:167473-170562:-	order:Marchantiales	6	1.000			
+NC_001660.1	Marchantia paleacea	ccmB	annotated_intact	present, annotated	1.000	0.902	0	0	0.00	NC_001660.1:175601-176245:+	order:Marchantiales	6	1.000			
+NC_001660.1	Marchantia paleacea	ccmC	annotated_intact	present, annotated	1.000	0.856	0	0	0.00	NC_001660.1:177492-178178:+	order:Marchantiales	6	1.000			
+NC_001660.1	Marchantia paleacea	ccmFc	unannotated_pseudogene	pseudogene or fragment	0.996	0.842	1	0	0.00	NC_001660.1:180588-182062:+	order:Marchantiales	6	0.833			
+NC_001660.1	Marchantia paleacea	ccmFn	mislabelled	annotated under another name	1.000	0.939	0	0	0.00	NC_001660.1:178880-180352:+	order:Marchantiales	6	0.833		HIGH	Intact gene at NC_001660.1:178880-180352:+ is annotated under another gene name (ccmF): rename it
+NC_001660.1	Marchantia paleacea	cob	annotated_intact	present, annotated	1.000	0.948	0	0	0.00	NC_001660.1:101762-108259:+	order:Marchantiales	6	0.833			
+NC_001660.1	Marchantia paleacea	cox1	annotated_intact	present, annotated	1.000	0.971	0	0	0.00	NC_001660.1:127705-144588:-	order:Marchantiales	6	1.000			
+NC_001660.1	Marchantia paleacea	cox2	annotated_intact	present, annotated	1.000	0.953	0	0	0.00	NC_001660.1:81094-85694:+	order:Marchantiales	6	1.000			
+NC_001660.1	Marchantia paleacea	cox3	annotated_intact	present, annotated	1.000	0.970	0	0	0.00	NC_001660.1:86448-89081:+	order:Marchantiales	6	1.000			
+NC_001660.1	Marchantia paleacea	matR	found_by_tblastn	present, NOT annotated	1.000	0.425	0	0	0.00	NC_001660.1:142042-143760:-	order:Marchantiales	6	1.000		HIGH	Intact gene in the sequence at NC_001660.1:142042-143760:- but no annotated feature: add it
+NC_001660.1	Marchantia paleacea	mttB	annotated_disrupted	present, annotated	1.000	0.939	1	0	0.00	NC_001660.1:79823-80555:+	order:Marchantiales	6	1.000	clean; 238 aa, 0.91 of reference		
+NC_001660.1	Marchantia paleacea	nad1	annotated_intact	present, annotated	1.000	0.973	0	0	0.00	NC_001660.1:94688-95671:+	order:Marchantiales	6	1.000			
+NC_001660.1	Marchantia paleacea	nad2	annotated_intact	present, annotated	1.000	0.975	0	0	0.00	NC_001660.1:8882-11766:+	order:Marchantiales	6	1.000			
+NC_001660.1	Marchantia paleacea	nad3	annotated_intact	present, annotated	1.000	0.949	0	0	0.00	NC_001660.1:39470-41307:+	order:Marchantiales	6	1.000			
+NC_001660.1	Marchantia paleacea	nad4	annotated_intact	present, annotated	1.000	0.966	0	0	0.00	NC_001660.1:6469-8852:+	order:Marchantiales	6	1.000			
+NC_001660.1	Marchantia paleacea	nad4L	annotated_intact	present, annotated	1.000	0.920	0	0	0.00	NC_001660.1:76095-78113:+	order:Marchantiales	6	1.000			
+NC_001660.1	Marchantia paleacea	nad5	annotated_intact	present, annotated	1.000	0.936	0	0	0.00	NC_001660.1:2454-5153:+	order:Marchantiales	6	1.000			
+NC_001660.1	Marchantia paleacea	nad6	annotated_intact	present, annotated	0.996	0.853	0	0	0.00	NC_001660.1:29582-30286:+	order:Marchantiales	6	1.000			
+NC_001660.1	Marchantia paleacea	nad7	annotated_pseudogene	pseudogene or fragment	1.000	0.934	0	6	0.00	NC_001660.1:51879-57543:+	order:Marchantiales	6	0.000			
+NC_001660.1	Marchantia paleacea	nad9	annotated_intact	present, annotated	1.000	0.949	0	0	0.00	NC_001660.1:112546-113130:+	order:Marchantiales	6	1.000			
+NC_001660.1	Marchantia paleacea	rpl2	annotated_intact	present, annotated	1.000	0.888	0	0	0.00	NC_001660.1:59987-62262:+	order:Marchantiales	6	1.000			
+NC_001660.1	Marchantia paleacea	rpl5	annotated_intact	present, annotated	1.000	0.957	0	0	0.00	NC_001660.1:66373-66936:+	order:Marchantiales	6	1.000			
+NC_001660.1	Marchantia paleacea	rpl10	mislabelled	annotated under another name	1.000	0.924	0	0	0.00	NC_001660.1:184854-185357:+	order:Marchantiales	6	0.833		HIGH	Intact gene at NC_001660.1:184854-185357:+ is annotated under another gene name (orf168): rename it
+NC_001660.1	Marchantia paleacea	rpl16	annotated_intact	present, annotated	1.000	1.000	0	0	0.00	NC_001660.1:63818-64222:+	order:Marchantiales	6	1.000			
+NC_001660.1	Marchantia paleacea	rps1	annotated_intact	present, annotated	1.000	0.984	0	0	0.00	NC_001660.1:71121-71894:+	order:Marchantiales	6	1.000			
+NC_001660.1	Marchantia paleacea	rps2	annotated_intact	present, annotated	1.000	0.975	0	0	0.00	NC_001660.1:174367-175077:+	order:Marchantiales	6	1.000			
+NC_001660.1	Marchantia paleacea	rps3	annotated_intact	present, annotated	1.000	0.970	0	0	0.00	NC_001660.1:62557-63846:+	order:Marchantiales	6	1.000			
+NC_001660.1	Marchantia paleacea	rps4	annotated_intact	present, annotated	1.000	0.959	0	0	0.00	NC_001660.1:163285-163872:-	order:Marchantiales	6	1.000			
+NC_001660.1	Marchantia paleacea	rps7	annotated_intact	present, annotated	1.000	0.974	0	0	0.00	NC_001660.1:22941-23630:+	order:Marchantiales	6	1.000			
+NC_001660.1	Marchantia paleacea	rps10	annotated_intact	present, annotated	1.000	0.961	0	0	0.00	NC_001660.1:58859-59164:+	order:Marchantiales	6	0.833			
+NC_001660.1	Marchantia paleacea	rps11	annotated_intact	present, annotated	1.000	0.992	0	0	0.00	NC_001660.1:70101-70475:+	order:Marchantiales	6	1.000			
+NC_001660.1	Marchantia paleacea	rps12	annotated_intact	present, annotated	1.000	0.992	0	0	0.00	NC_001660.1:22564-22941:+	order:Marchantiales	6	1.000			
+NC_001660.1	Marchantia paleacea	rps13	annotated_intact	present, annotated	1.000	0.918	0	0	0.00	NC_001660.1:69611-69970:+	order:Marchantiales	6	1.000			
+NC_001660.1	Marchantia paleacea	rps14	annotated_intact	present, annotated	1.000	1.000	0	0	0.00	NC_001660.1:66944-68134:+	order:Marchantiales	6	1.000			
+NC_001660.1	Marchantia paleacea	rps19	annotated_intact	present, annotated	1.000	1.000	0	0	0.00	NC_001660.1:62269-62547:+	order:Marchantiales	6	1.000			
+NC_001660.1	Marchantia paleacea	sdh3	annotated_intact	present, annotated	1.000	0.956	0	0	0.00	NC_001660.1:36658-37068:+	order:Marchantiales	6	1.000			
+NC_001660.1	Marchantia paleacea	sdh4	annotated_intact	present, annotated	1.000	1.000	0	0	0.00	NC_001660.1:75401-75658:+	order:Marchantiales	6	1.000			
+NC_001660.1	Marchantia paleacea	rpl6	annotated_intact	present, annotated	1.000	1.000	0	0	0.00	NC_001660.1:69302-69604:+	order:Marchantiales	6	1.000			
+NC_001660.1	Marchantia paleacea	rps8	annotated_intact	present, annotated	1.000	1.000	0	0	0.00	NC_001660.1:68824-69279:+	order:Marchantiales	6	1.000			
+NC_001660.1	Marchantia paleacea	rtl	annotated_intact	present, annotated	1.000	0.962	0	0	0.00	NC_001660.1:109643-111832:+	order:Marchantiales	6	1.000			

@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mitocheck"
+version = "0.1.0"
+description = "Check the protein-gene content and annotation of plant mitochondrial genomes"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Aymen Ouamou", email = "ouamoa@gmail.com" }]
+keywords = ["mitochondrial genome", "plant", "annotation", "gene loss", "bioinformatics"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Topic :: Scientific/Engineering :: Bio-Informatics",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://orgenomics.org"
+Source = "https://github.com/MrGhost-Aymen/mitocheck"
+
+[project.scripts]
+mitocheck = "mitocheck.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"mitocheck.data" = ["*.tsv", "*.faa"]

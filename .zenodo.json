@@ -1,0 +1,14 @@
+{
+  "title": "mitocheck: check the protein-gene content and annotation of plant mitochondrial genomes",
+  "upload_type": "software",
+  "description": "mitocheck searches plant mitochondrial genomes for the 44 protein-coding genes of land plants with miniprot, compares the result with the annotation and with related genomes from a verified atlas of 1,684 land-plant mitogenomes, and reports genes that are present but not annotated, misnamed, plastid-derived, pseudogenised or unexpectedly absent.",
+  "creators": [
+    {
+      "name": "Ouamou, Aymen",
+      "affiliation": "Mohammed VI University of Sciences and Health (UM6SS), Casablanca, Morocco"
+    }
+  ],
+  "license": "MIT",
+  "keywords": ["plant mitochondrial genome", "genome annotation", "gene loss", "bioinformatics"],
+  "access_right": "open"
+}

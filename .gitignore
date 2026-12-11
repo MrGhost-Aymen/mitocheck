@@ -1,0 +1,11 @@
+__pycache__/
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+mitocheck_out*/
+work/
+work_*/
+examples/_old_run/
+examples/*/work*/
+ci_out/

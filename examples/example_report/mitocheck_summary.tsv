@@ -1,0 +1,4 @@
+genome_id	organism	input	n_records	length_bp	core_genes_found	completeness	working_genes	not_annotated	misnamed	high_issues	check_issues	compared_to
+NC_001660.1	Marchantia paleacea	GenBank	1	186609	23/24	complete	42	1	2	3	0	order:Marchantiales
+PZ868105.1	Artemisia herba-alba	GenBank	1	210880	24/24	complete	32	0	0	0	1	family:Asteraceae
+PZ868106.1	Quercus bumelioides	GenBank	1	395430	24/24	complete	36	0	0	0	1	family:Fagaceae

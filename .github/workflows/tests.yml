@@ -1,0 +1,30 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: bash -el {0}
+    strategy:
+      matrix:
+        python-version: ["3.9", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: conda-incubator/setup-miniconda@v3
+        with:
+          python-version: ${{ matrix.python-version }}
+          channels: conda-forge,bioconda
+          channel-priority: strict
+      - name: Install miniprot, BLAST+ and mitocheck
+        run: |
+          conda install -y miniprot blast pytest
+          pip install .
+      - name: Run tests
+        run: python -m pytest -v tests/
+      - name: Run the command line tool
+        run: mitocheck run tests/data/NC_001660.1.gb -o ci_out && test -s ci_out/mitocheck_report.html

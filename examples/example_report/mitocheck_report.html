@@ -1,0 +1,178 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>mitocheck report</title>
+<style>
+body{font-family:Arial,Helvetica,sans-serif;max-width:1100px;margin:24px auto;padding:0 16px;color:#222}
+h1{font-size:22px} h2{font-size:18px;margin-top:36px;border-bottom:1px solid #ccc;padding-bottom:4px}
+table{border-collapse:collapse;font-size:13px;margin:8px 0} td,th{border:1px solid #ddd;padding:4px 6px;text-align:left}
+th{background:#f4f4f4} .grid{display:grid;grid-template-columns:repeat(9,1fr);gap:4px;max-width:720px}
+.cell{font-size:12px;font-style:italic;text-align:center;padding:6px 2px;border-radius:4px;color:#fff}
+.cell.light{color:#333} .flag{outline:3px solid #d50000;outline-offset:-3px}
+.lg{display:inline-block;margin:0 12px 6px 0;font-size:12px} .lg i{display:inline-block;width:12px;height:12px;margin-right:4px;vertical-align:-1px;border:1px solid #bbb}
+.HIGH{color:#b71c1c;font-weight:bold} .CHECK{color:#e65100;font-weight:bold} .INFO{color:#1565c0}
+.muted{color:#666;font-size:12px} .wrap{overflow-x:auto} .wrap table{font-size:12px}
+</style></head><body>
+<h1>mitocheck report</h1>
+<p class="muted">mitocheck 0.1.0. Gene calls come from a miniprot search against 1,069 mitochondrial reference proteins and
+425 plastid decoys; "related genomes" are the verified calls of the land-plant mitochondrial gene-loss atlas. A red outline marks a gene
+with a HIGH issue.</p>
+<h2>Summary</h2><div class="wrap"><table><tr>
+<th>genome_id</th><th>organism</th><th>input</th><th>n_records</th><th>length_bp</th><th>core_genes_found</th><th>completeness</th><th>working_genes</th><th>not_annotated</th><th>misnamed</th><th>high_issues</th><th>check_issues</th><th>compared_to</th></tr>
+<tr><td>NC_001660.1</td><td>Marchantia paleacea</td><td>GenBank</td><td>1</td><td>186609</td><td>23/24</td><td>complete</td><td>42</td><td>1</td><td>2</td><td>3</td><td>0</td><td>order:Marchantiales</td></tr>
+<tr><td>PZ868105.1</td><td>Artemisia herba-alba</td><td>GenBank</td><td>1</td><td>210880</td><td>24/24</td><td>complete</td><td>32</td><td>0</td><td>0</td><td>0</td><td>1</td><td>family:Asteraceae</td></tr>
+<tr><td>PZ868106.1</td><td>Quercus bumelioides</td><td>GenBank</td><td>1</td><td>395430</td><td>24/24</td><td>complete</td><td>36</td><td>0</td><td>0</td><td>0</td><td>1</td><td>family:Fagaceae</td></tr>
+</table></div>
+<h2>Marchantia paleacea <span class='muted'>(NC_001660.1)</span></h2>
+<p class='muted'>GenBank input, 1 record(s), 186609 bp; core genes 23/24 (complete); compared to order:Marchantiales</p>
+<div><span class="lg"><i style="background:#2e7d32"></i>present, annotated</span><span class="lg"><i style="background:#8bc34a"></i>present, annotated (check)</span><span class="lg"><i style="background:#1565c0"></i>present, NOT annotated</span><span class="lg"><i style="background:#2e7d32"></i>present (FASTA input)</span><span class="lg"><i style="background:#6a1b9a"></i>annotated under another name</span><span class="lg"><i style="background:#ef6c00"></i>pseudogene or fragment</span><span class="lg"><i style="background:#c62828"></i>annotated, no sequence support</span><span class="lg"><i style="background:#757575"></i>plastid-derived copy</span><span class="lg"><i style="background:#eeeeee"></i>absent</span></div><div class='grid'>
+<div class='cell' style='background:#2e7d32' title='present, annotated (annotated_intact); relatives: 1.000 of 6'>atp1</div>
+<div class='cell' style='background:#2e7d32' title='present, annotated (annotated_intact); relatives: 1.000 of 6'>atp4</div>
+<div class='cell' style='background:#2e7d32' title='present, annotated (annotated_intact); relatives: 1.000 of 6'>atp6</div>
+<div class='cell' style='background:#2e7d32' title='present, annotated (annotated_intact); relatives: 1.000 of 6'>atp8</div>
+<div class='cell' style='background:#2e7d32' title='present, annotated (annotated_intact); relatives: 1.000 of 6'>atp9</div>
+<div class='cell' style='background:#2e7d32' title='present, annotated (annotated_intact); relatives: 0.833 of 6'>cob</div>
+<div class='cell' style='background:#2e7d32' title='present, annotated (annotated_intact); relatives: 1.000 of 6'>cox1</div>
+<div class='cell' style='background:#2e7d32' title='present, annotated (annotated_intact); relatives: 1.000 of 6'>cox2</div>
+<div class='cell' style='background:#2e7d32' title='present, annotated (annotated_intact); relatives: 1.000 of 6'>cox3</div>
+<div class='cell' style='background:#2e7d32' title='present, annotated (annotated_intact); relatives: 1.000 of 6'>nad1</div>
+<div class='cell' style='background:#2e7d32' title='present, annotated (annotated_intact); relatives: 1.000 of 6'>nad2</div>
+<div class='cell' style='background:#2e7d32' title='present, annotated (annotated_intact); relatives: 1.000 of 6'>nad3</div>
+<div class='cell' style='background:#2e7d32' title='present, annotated (annotated_intact); relatives: 1.000 of 6'>nad4</div>
+<div class='cell' style='background:#2e7d32' title='present, annotated (annotated_intact); relatives: 1.000 of 6'>nad4L</div>
+<div class='cell' style='background:#2e7d32' title='present, annotated (annotated_intact); relatives: 1.000 of 6'>nad5</div>
+<div class='cell' style='background:#2e7d32' title='present, annotated (annotated_intact); relatives: 1.000 of 6'>nad6</div>
+<div class='cell' style='background:#ef6c00' title='pseudogene or fragment (annotated_pseudogene); relatives: 0.000 of 6'>nad7</div>
+<div class='cell' style='background:#2e7d32' title='present, annotated (annotated_intact); relatives: 1.000 of 6'>nad9</div>
+<div class='cell' style='background:#2e7d32' title='present, annotated (annotated_intact); relatives: 1.000 of 6'>ccmB</div>
+<div class='cell' style='background:#2e7d32' title='present, annotated (annotated_intact); relatives: 1.000 of 6'>ccmC</div>
+<div class='cell' style='background:#ef6c00' title='pseudogene or fragment (unannotated_pseudogene); relatives: 0.833 of 6'>ccmFc</div>
+<div class='cell flag' style='background:#6a1b9a' title='annotated under another name (mislabelled); relatives: 0.833 of 6'>ccmFn</div>
+<div class='cell flag' style='background:#1565c0' title='present, NOT annotated (found_by_tblastn); relatives: 1.000 of 6'>matR</div>
+<div class='cell' style='background:#2e7d32' title='present, annotated (annotated_disrupted); relatives: 1.000 of 6'>mttB</div>
+<div class='cell' style='background:#2e7d32' title='present, annotated (annotated_intact); relatives: 1.000 of 6'>sdh3</div>
+<div class='cell' style='background:#2e7d32' title='present, annotated (annotated_intact); relatives: 1.000 of 6'>sdh4</div>
+<div class='cell' style='background:#2e7d32' title='present, annotated (annotated_intact); relatives: 1.000 of 6'>rpl2</div>
+<div class='cell' style='background:#2e7d32' title='present, annotated (annotated_intact); relatives: 1.000 of 6'>rpl5</div>
+<div class='cell' style='background:#2e7d32' title='present, annotated (annotated_intact); relatives: 1.000 of 6'>rpl6</div>
+<div class='cell flag' style='background:#6a1b9a' title='annotated under another name (mislabelled); relatives: 0.833 of 6'>rpl10</div>
+<div class='cell' style='background:#2e7d32' title='present, annotated (annotated_intact); relatives: 1.000 of 6'>rpl16</div>
+<div class='cell' style='background:#2e7d32' title='present, annotated (annotated_intact); relatives: 1.000 of 6'>rps1</div>
+<div class='cell' style='background:#2e7d32' title='present, annotated (annotated_intact); relatives: 1.000 of 6'>rps2</div>
+<div class='cell' style='background:#2e7d32' title='present, annotated (annotated_intact); relatives: 1.000 of 6'>rps3</div>
+<div class='cell' style='background:#2e7d32' title='present, annotated (annotated_intact); relatives: 1.000 of 6'>rps4</div>
+<div class='cell' style='background:#2e7d32' title='present, annotated (annotated_intact); relatives: 1.000 of 6'>rps7</div>
+<div class='cell' style='background:#2e7d32' title='present, annotated (annotated_intact); relatives: 1.000 of 6'>rps8</div>
+<div class='cell' style='background:#2e7d32' title='present, annotated (annotated_intact); relatives: 0.833 of 6'>rps10</div>
+<div class='cell' style='background:#2e7d32' title='present, annotated (annotated_intact); relatives: 1.000 of 6'>rps11</div>
+<div class='cell' style='background:#2e7d32' title='present, annotated (annotated_intact); relatives: 1.000 of 6'>rps12</div>
+<div class='cell' style='background:#2e7d32' title='present, annotated (annotated_intact); relatives: 1.000 of 6'>rps13</div>
+<div class='cell' style='background:#2e7d32' title='present, annotated (annotated_intact); relatives: 1.000 of 6'>rps14</div>
+<div class='cell' style='background:#2e7d32' title='present, annotated (annotated_intact); relatives: 1.000 of 6'>rps19</div>
+<div class='cell' style='background:#2e7d32' title='present, annotated (annotated_intact); relatives: 1.000 of 6'>rtl</div>
+</div>
+<table><tr><th>Level</th><th>Gene</th><th>Finding</th></tr>
+<tr><td class='HIGH'>HIGH</td><td><i>ccmFn</i></td><td>Intact gene at NC_001660.1:178880-180352:+ is annotated under another gene name (ccmF): rename it</td></tr>
+<tr><td class='HIGH'>HIGH</td><td><i>matR</i></td><td>Intact gene in the sequence at NC_001660.1:142042-143760:- but no annotated feature: add it</td></tr>
+<tr><td class='HIGH'>HIGH</td><td><i>rpl10</i></td><td>Intact gene at NC_001660.1:184854-185357:+ is annotated under another gene name (orf168): rename it</td></tr>
+</table>
+<h2>Artemisia herba-alba <span class='muted'>(PZ868105.1)</span></h2>
+<p class='muted'>GenBank input, 1 record(s), 210880 bp; core genes 24/24 (complete); compared to family:Asteraceae</p>
+<div><span class="lg"><i style="background:#2e7d32"></i>present, annotated</span><span class="lg"><i style="background:#8bc34a"></i>present, annotated (check)</span><span class="lg"><i style="background:#1565c0"></i>present, NOT annotated</span><span class="lg"><i style="background:#2e7d32"></i>present (FASTA input)</span><span class="lg"><i style="background:#6a1b9a"></i>annotated under another name</span><span class="lg"><i style="background:#ef6c00"></i>pseudogene or fragment</span><span class="lg"><i style="background:#c62828"></i>annotated, no sequence support</span><span class="lg"><i style="background:#757575"></i>plastid-derived copy</span><span class="lg"><i style="background:#eeeeee"></i>absent</span></div><div class='grid'>
+<div class='cell' style='background:#2e7d32' title='present, annotated (annotated_intact); relatives: 1.000 of 74'>atp1</div>
+<div class='cell' style='background:#2e7d32' title='present, annotated (annotated_intact); relatives: 1.000 of 74'>atp4</div>
+<div class='cell' style='background:#2e7d32' title='present, annotated (annotated_intact); relatives: 1.000 of 74'>atp6</div>
+<div class='cell' style='background:#2e7d32' title='present, annotated (annotated_intact); relatives: 1.000 of 74'>atp8</div>
+<div class='cell' style='background:#2e7d32' title='present, annotated (annotated_intact); relatives: 0.986 of 74'>atp9</div>
+<div class='cell' style='background:#2e7d32' title='present, annotated (annotated_intact); relatives: 0.986 of 74'>cob</div>
+<div class='cell' style='background:#2e7d32' title='present, annotated (annotated_intact); relatives: 1.000 of 74'>cox1</div>
+<div class='cell' style='background:#2e7d32' title='present, annotated (annotated_intact); relatives: 1.000 of 74'>cox2</div>
+<div class='cell' style='background:#2e7d32' title='present, annotated (annotated_intact); relatives: 1.000 of 74'>cox3</div>
+<div class='cell' style='background:#2e7d32' title='present, annotated (annotated_intact); relatives: 0.959 of 74'>nad1</div>
+<div class='cell' style='background:#2e7d32' title='present, annotated (annotated_intact); relatives: 0.973 of 74'>nad2</div>
+<div class='cell' style='background:#2e7d32' title='present, annotated (annotated_intact); relatives: 1.000 of 74'>nad3</div>
+<div class='cell' style='background:#2e7d32' title='present, annotated (annotated_intact); relatives: 1.000 of 74'>nad4</div>
+<div class='cell' style='background:#2e7d32' title='present, annotated (annotated_intact); relatives: 1.000 of 74'>nad4L</div>
+<div class='cell' style='background:#2e7d32' title='present, annotated (annotated_disrupted); relatives: 0.986 of 74'>nad5</div>
+<div class='cell' style='background:#2e7d32' title='present, annotated (annotated_intact); relatives: 1.000 of 74'>nad6</div>
+<div class='cell' style='background:#2e7d32' title='present, annotated (annotated_intact); relatives: 1.000 of 74'>nad7</div>
+<div class='cell' style='background:#2e7d32' title='present, annotated (annotated_intact); relatives: 1.000 of 74'>nad9</div>
+<div class='cell' style='background:#2e7d32' title='present, annotated (annotated_intact); relatives: 1.000 of 74'>ccmB</div>
+<div class='cell' style='background:#2e7d32' title='present, annotated (annotated_intact); relatives: 1.000 of 74'>ccmC</div>
+<div class='cell' style='background:#2e7d32' title='present, annotated (annotated_disrupted); relatives: 0.973 of 74'>ccmFc</div>
+<div class='cell' style='background:#2e7d32' title='present, annotated (annotated_intact); relatives: 1.000 of 74'>ccmFn</div>
+<div class='cell' style='background:#2e7d32' title='present, annotated (annotated_intact); relatives: 1.000 of 74'>matR</div>
+<div class='cell' style='background:#2e7d32' title='present, annotated (annotated_intact); relatives: 0.973 of 74'>mttB</div>
+<div class='cell light' style='background:#eeeeee' title='absent (absent); relatives: 0.014 of 74'>sdh3</div>
+<div class='cell' style='background:#2e7d32' title='present, annotated (annotated_intact); relatives: 0.595 of 74'>sdh4</div>
+<div class='cell light' style='background:#eeeeee' title='absent (absent); relatives: 0.000 of 74'>rpl2</div>
+<div class='cell' style='background:#2e7d32' title='present, annotated (annotated_intact); relatives: 0.986 of 74'>rpl5</div>
+<div class='cell light' style='background:#eeeeee' title='absent (absent); relatives: 0.000 of 74'>rpl6</div>
+<div class='cell' style='background:#2e7d32' title='present, annotated (annotated_intact); relatives: 1.000 of 74'>rpl10</div>
+<div class='cell' style='background:#ef6c00' title='pseudogene or fragment (unannotated_pseudogene); relatives: 0.608 of 74'>rpl16</div>
+<div class='cell' style='background:#ef6c00' title='pseudogene or fragment (unannotated_pseudogene); relatives: 0.270 of 74'>rps1</div>
+<div class='cell light' style='background:#eeeeee' title='absent (absent); relatives: 0.000 of 74'>rps2</div>
+<div class='cell' style='background:#2e7d32' title='present, annotated (annotated_intact); relatives: 0.986 of 74'>rps3</div>
+<div class='cell' style='background:#2e7d32' title='present, annotated (annotated_intact); relatives: 0.986 of 74'>rps4</div>
+<div class='cell light' style='background:#eeeeee' title='absent (absent); relatives: 0.014 of 74'>rps7</div>
+<div class='cell light' style='background:#eeeeee' title='absent (absent); relatives: 0.014 of 74'>rps8</div>
+<div class='cell light' style='background:#eeeeee' title='absent (absent); relatives: 0.014 of 74'>rps10</div>
+<div class='cell light' style='background:#eeeeee' title='absent (absent); relatives: 0.027 of 74'>rps11</div>
+<div class='cell' style='background:#2e7d32' title='present, annotated (annotated_intact); relatives: 1.000 of 74'>rps12</div>
+<div class='cell' style='background:#2e7d32' title='present, annotated (annotated_intact); relatives: 0.986 of 74'>rps13</div>
+<div class='cell' style='background:#ef6c00' title='pseudogene or fragment (unannotated_pseudogene); relatives: 0.432 of 74'>rps14</div>
+<div class='cell' style='background:#8bc34a' title='present, annotated (check) (annotated_disrupted); relatives: 0.203 of 74'>rps19</div>
+<div class='cell light' style='background:#eeeeee' title='absent (absent); relatives: 0.000 of 74'>rtl</div>
+</div>
+<table><tr><th>Level</th><th>Gene</th><th>Finding</th></tr>
+<tr><td class='CHECK'>CHECK</td><td><i>rps19</i></td><td>Annotated CDS is a clean ORF but somewhat short (72% of the typical protein length): check the start and end</td></tr>
+</table>
+<h2>Quercus bumelioides <span class='muted'>(PZ868106.1)</span></h2>
+<p class='muted'>GenBank input, 1 record(s), 395430 bp; core genes 24/24 (complete); compared to family:Fagaceae</p>
+<div><span class="lg"><i style="background:#2e7d32"></i>present, annotated</span><span class="lg"><i style="background:#8bc34a"></i>present, annotated (check)</span><span class="lg"><i style="background:#1565c0"></i>present, NOT annotated</span><span class="lg"><i style="background:#2e7d32"></i>present (FASTA input)</span><span class="lg"><i style="background:#6a1b9a"></i>annotated under another name</span><span class="lg"><i style="background:#ef6c00"></i>pseudogene or fragment</span><span class="lg"><i style="background:#c62828"></i>annotated, no sequence support</span><span class="lg"><i style="background:#757575"></i>plastid-derived copy</span><span class="lg"><i style="background:#eeeeee"></i>absent</span></div><div class='grid'>
+<div class='cell' style='background:#2e7d32' title='present, annotated (annotated_intact); relatives: 1.000 of 17'>atp1</div>
+<div class='cell' style='background:#2e7d32' title='present, annotated (annotated_intact); relatives: 1.000 of 17'>atp4</div>
+<div class='cell' style='background:#2e7d32' title='present, annotated (annotated_intact); relatives: 1.000 of 17'>atp6</div>
+<div class='cell' style='background:#2e7d32' title='present, annotated (annotated_intact); relatives: 1.000 of 17'>atp8</div>
+<div class='cell' style='background:#2e7d32' title='present, annotated (annotated_intact); relatives: 0.941 of 17'>atp9</div>
+<div class='cell' style='background:#2e7d32' title='present, annotated (annotated_intact); relatives: 1.000 of 17'>cob</div>
+<div class='cell' style='background:#2e7d32' title='present, annotated (annotated_intact); relatives: 1.000 of 17'>cox1</div>
+<div class='cell' style='background:#2e7d32' title='present, annotated (annotated_intact); relatives: 1.000 of 17'>cox2</div>
+<div class='cell' style='background:#2e7d32' title='present, annotated (annotated_intact); relatives: 1.000 of 17'>cox3</div>
+<div class='cell' style='background:#2e7d32' title='present, annotated (annotated_intact); relatives: 1.000 of 17'>nad1</div>
+<div class='cell' style='background:#2e7d32' title='present, annotated (annotated_intact); relatives: 1.000 of 17'>nad2</div>
+<div class='cell' style='background:#2e7d32' title='present, annotated (annotated_intact); relatives: 1.000 of 17'>nad3</div>
+<div class='cell' style='background:#2e7d32' title='present, annotated (annotated_intact); relatives: 1.000 of 17'>nad4</div>
+<div class='cell' style='background:#2e7d32' title='present, annotated (annotated_intact); relatives: 1.000 of 17'>nad4L</div>
+<div class='cell' style='background:#2e7d32' title='present, annotated (annotated_intact); relatives: 1.000 of 17'>nad5</div>
+<div class='cell' style='background:#2e7d32' title='present, annotated (annotated_intact); relatives: 1.000 of 17'>nad6</div>
+<div class='cell' style='background:#2e7d32' title='present, annotated (annotated_intact); relatives: 1.000 of 17'>nad7</div>
+<div class='cell' style='background:#2e7d32' title='present, annotated (annotated_intact); relatives: 1.000 of 17'>nad9</div>
+<div class='cell' style='background:#2e7d32' title='present, annotated (annotated_intact); relatives: 1.000 of 17'>ccmB</div>
+<div class='cell' style='background:#2e7d32' title='present, annotated (annotated_intact); relatives: 1.000 of 17'>ccmC</div>
+<div class='cell' style='background:#2e7d32' title='present, annotated (annotated_disrupted); relatives: 1.000 of 17'>ccmFc</div>
+<div class='cell' style='background:#2e7d32' title='present, annotated (annotated_intact); relatives: 1.000 of 17'>ccmFn</div>
+<div class='cell' style='background:#2e7d32' title='present, annotated (annotated_intact); relatives: 1.000 of 17'>matR</div>
+<div class='cell' style='background:#2e7d32' title='present, annotated (annotated_intact); relatives: 0.941 of 17'>mttB</div>
+<div class='cell' style='background:#2e7d32' title='present, annotated (annotated_intact); relatives: 1.000 of 17'>sdh3</div>
+<div class='cell' style='background:#2e7d32' title='present, annotated (annotated_intact); relatives: 1.000 of 17'>sdh4</div>
+<div class='cell' style='background:#8bc34a' title='present, annotated (check) (annotated_disrupted); relatives: 0.941 of 17'>rpl2</div>
+<div class='cell' style='background:#2e7d32' title='present, annotated (annotated_intact); relatives: 1.000 of 17'>rpl5</div>
+<div class='cell light' style='background:#eeeeee' title='absent (absent); relatives: 0.000 of 17'>rpl6</div>
+<div class='cell' style='background:#2e7d32' title='present, annotated (annotated_intact); relatives: 1.000 of 17'>rpl10</div>
+<div class='cell' style='background:#2e7d32' title='present, annotated (annotated_disrupted); relatives: 0.882 of 17'>rpl16</div>
+<div class='cell' style='background:#2e7d32' title='present, annotated (annotated_intact); relatives: 1.000 of 17'>rps1</div>
+<div class='cell light' style='background:#eeeeee' title='absent (absent); relatives: 0.000 of 17'>rps2</div>
+<div class='cell' style='background:#2e7d32' title='present, annotated (annotated_intact); relatives: 1.000 of 17'>rps3</div>
+<div class='cell' style='background:#2e7d32' title='present, annotated (annotated_intact); relatives: 1.000 of 17'>rps4</div>
+<div class='cell light' style='background:#eeeeee' title='absent (absent); relatives: 0.000 of 17'>rps7</div>
+<div class='cell light' style='background:#eeeeee' title='absent (absent); relatives: 0.000 of 17'>rps8</div>
+<div class='cell' style='background:#2e7d32' title='present, annotated (annotated_intact); relatives: 0.941 of 17'>rps10</div>
+<div class='cell light' style='background:#eeeeee' title='absent (absent); relatives: 0.000 of 17'>rps11</div>
+<div class='cell' style='background:#2e7d32' title='present, annotated (annotated_intact); relatives: 1.000 of 17'>rps12</div>
+<div class='cell light' style='background:#eeeeee' title='absent (absent); relatives: 0.000 of 17'>rps13</div>
+<div class='cell' style='background:#ef6c00' title='pseudogene or fragment (unannotated_pseudogene); relatives: 0.059 of 17'>rps14</div>
+<div class='cell' style='background:#2e7d32' title='present, annotated (annotated_intact); relatives: 1.000 of 17'>rps19</div>
+<div class='cell light' style='background:#eeeeee' title='absent (absent); relatives: 0.000 of 17'>rtl</div>
+</div>
+<table><tr><th>Level</th><th>Gene</th><th>Finding</th></tr>
+<tr><td class='CHECK'>CHECK</td><td><i>rpl2</i></td><td>Annotated CDS is a short ORF (66% of the typical protein length): it may be a truncated gene or a pseudogene (some genes, such as eudicot rpl2, are naturally truncated)</td></tr>
+</table>
+</body></html>
