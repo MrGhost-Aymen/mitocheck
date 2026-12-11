@@ -1,6 +1,7 @@
 # mitocheck
 
 [![tests](https://github.com/MrGhost-Aymen/mitocheck/actions/workflows/tests.yml/badge.svg)](https://github.com/MrGhost-Aymen/mitocheck/actions/workflows/tests.yml)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25105524.svg)](https://doi.org/10.5281/zenodo.25105524)
 
 Check the protein-coding gene content of plant mitochondrial genomes before you submit them, or before you use
 public ones in a comparative study.
@@ -94,8 +95,12 @@ python -m pytest tests/     # needs miniprot on PATH
 
 ## Citation
 
-If you use mitocheck, please cite the software (see `CITATION.cff`; the Zenodo DOI of each release is on the
-release page) and the atlas paper it is based on (Ouamou, in preparation).
+If you use mitocheck, please cite the software and the atlas paper it is based on:
+
+- Ouamou A. mitocheck: check the protein-gene content and annotation of plant mitochondrial genomes (version 0.1.0).
+  Zenodo. https://doi.org/10.5281/zenodo.25105524
+- Ouamou A. Annotation errors and incomplete records inflate gene loss in plant mitochondrial genomes: a verified atlas
+  of 1,684 land-plant mitogenomes. In preparation.
 
 ## Licence
 
