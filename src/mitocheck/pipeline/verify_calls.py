@@ -23,6 +23,11 @@ Verdicts
     confirmed_partial       hit at the locus but coverage < 0.7
     different_locus         strong hit elsewhere than miniprot's locus
     not_confirmed           no convincing tblastn hit
+  annotated_disrupted calls:
+    confirmed_disrupted     full-length hit with stop codons
+    no_stop_found           full-length hit without stops: frameshift only, or a search artefact
+  annotated_unsupported calls:
+    copy_found / weak_copy_found / still_unsupported
   absent calls:
     confirmed_absent        no hit with e <= 1e-5 and coverage >= 0.3
     hit_found               tblastn finds something: look at it
@@ -293,6 +298,22 @@ def main(argv=None) -> None:
                     verdict = "not_confirmed"
             elif c["status"] == "absent":
                 verdict = "hit_found" if (cov >= 0.3 and emin <= 1e-5) else "confirmed_absent"
+            elif c["status"] == "annotated_disrupted":
+                # annotated copy with frameshifts or stops in the miniprot alignment
+                if strong and stops > 0:
+                    verdict = "confirmed_disrupted"
+                elif strong:
+                    verdict = "no_stop_found"  # tblastn sees an open copy: frameshift only, or a search artefact
+                else:
+                    verdict = "not_confirmed"
+            elif c["status"] == "annotated_unsupported":
+                # annotated, but miniprot found no convincing copy
+                if strong:
+                    verdict = "copy_found"
+                elif cov >= 0.3 and emin <= 1e-5:
+                    verdict = "weak_copy_found"
+                else:
+                    verdict = "still_unsupported"  # divergent or tiny gene, or a wrong annotation: treat as uncertain
             elif strong and not same_locus and mloci:
                 verdict = "different_locus"
             elif strong and at_hit:

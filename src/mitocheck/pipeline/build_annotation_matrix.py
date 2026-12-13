@@ -183,8 +183,24 @@ PRODUCT_PATTERNS = [
 ]
 
 
+EXTRA_PRODUCT: list = []
+
+
+def load_product_map(path) -> None:
+    """Extra /product regex -> gene rules (e.g. references/plastid_product_map.tsv); None clears them."""
+    EXTRA_PRODUCT.clear()
+    if not path:
+        return
+    with open(path, encoding="utf-8") as fh:
+        for row in csv.DictReader(fh, delimiter="\t"):
+            EXTRA_PRODUCT.append((re.compile(row["pattern"], re.I), row["gene"]))
+
+
 def name_from_product(product: str, alias: dict[str, str]) -> str | None:
     """Fallback when /gene is missing: map common /product wording to a gene name."""
+    for pat, gene in EXTRA_PRODUCT:
+        if pat.search(product) and gene.lower() in alias:
+            return alias[gene.lower()]
     for pat, fn in PRODUCT_PATTERNS:
         m = pat.search(product)
         if m:
@@ -204,9 +220,11 @@ def main(argv=None) -> None:
     ap.add_argument("--manifest", required=True, help="manifest.tsv written by fetch_organelle_genomes.py")
     ap.add_argument("--aliases", default=str(Path(__file__).resolve().parent.parent / "references" / "gene_aliases.tsv"))
     ap.add_argument("--outdir", required=True)
+    ap.add_argument("--product-map", help="TSV of /product regex -> gene (plastid run)")
     ap.add_argument("--all-genomes", action="store_true", help="Keep every genome, not one per species")
     ap.add_argument("--keep-unannotated", action="store_true", help="Also keep genomes marked unannotated")
     args = ap.parse_args(argv)
+    load_product_map(args.product_map)
 
     manifest = Path(args.manifest)
     base = manifest.parent

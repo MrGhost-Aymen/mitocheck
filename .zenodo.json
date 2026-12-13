@@ -1,7 +1,7 @@
 {
-  "title": "mitocheck: check the protein-gene content and annotation of plant mitochondrial genomes",
+  "title": "mitocheck: check the protein-gene content and annotation of plant mitochondrial and plastid genomes",
   "upload_type": "software",
-  "description": "mitocheck searches plant mitochondrial genomes for the 44 protein-coding genes of land plants with miniprot, compares the result with the annotation and with related genomes from a verified atlas of 1,684 land-plant mitogenomes, and reports genes that are present but not annotated, misnamed, plastid-derived, pseudogenised or unexpectedly absent.",
+  "description": "mitocheck searches plant mitochondrial genomes for the 44 mitochondrial protein-coding genes of land plants, and plastid genomes (--organelle plastid) for the 85 plastid ones, with miniprot. It compares the result with the annotation and with related genomes from verified atlases of 1,699 land-plant mitogenomes and 14,048 land-plant plastomes, and reports genes that are present but not annotated, misnamed, foreign-derived, pseudogenised or unexpectedly absent.",
   "creators": [
     {
       "name": "Ouamou, Aymen",
@@ -9,6 +9,14 @@
     }
   ],
   "license": "MIT",
-  "keywords": ["plant mitochondrial genome", "genome annotation", "gene loss", "bioinformatics"],
-  "access_right": "open"
+  "keywords": [
+    "plant mitochondrial genome",
+    "genome annotation",
+    "gene loss",
+    "bioinformatics",
+    "plastid genome",
+    "chloroplast"
+  ],
+  "access_right": "open",
+  "version": "0.2.0"
 }

@@ -1,13 +1,13 @@
 # mitocheck
 
 [![tests](https://github.com/MrGhost-Aymen/mitocheck/actions/workflows/tests.yml/badge.svg)](https://github.com/MrGhost-Aymen/mitocheck/actions/workflows/tests.yml)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25105524.svg)](https://doi.org/10.5281/zenodo.25105524)
 
-Check the protein-coding gene content of plant mitochondrial genomes before you submit them, or before you use
-public ones in a comparative study.
+Check the protein-coding gene content of plant mitochondrial and plastid (chloroplast) genomes before you submit them,
+or before you use public ones in a comparative study.
 
-mitocheck searches every genome for the 44 mitochondrial protein-coding genes of land plants and compares what it finds
-with the annotation and with related genomes. It reports:
+mitocheck searches every genome for the 44 mitochondrial protein-coding genes of land plants (or, with
+`--organelle plastid`, the 85 plastid ones) and compares what it finds with the annotation and with related genomes.
+It reports:
 
 - **intact genes that are missing from the annotation**
 - **genes annotated under another gene's name**
@@ -18,8 +18,9 @@ with the annotation and with related genomes. It reports:
 
 It works on annotated GenBank files and on plain FASTA assemblies (then it acts as a light gene-content annotator).
 
-The method and the reference data come from the verified gene-loss atlas of 1,684 land-plant mitogenomes
-(Ouamou, in preparation), where it recovered 98.5–100% of planted annotation and sequence errors.
+The method and the reference data come from the verified gene-loss atlases of 1,699 land-plant mitogenomes and
+14,048 land-plant plastomes (Ouamou, in preparation), where it recovered 98.5–100% of planted annotation and sequence
+errors.
 
 ## Install
 
@@ -41,9 +42,15 @@ mitocheck run my_genome.gb other_genome.gb -o mitocheck_out
 mitocheck run assembly.fasta -o mitocheck_out --organism "Artemisia herba-alba" \
     --group angiosperm --order Asterales --family Asteraceae
 
+# a plastome (chloroplast genome): same options, plastid reference set
+mitocheck run my_plastome.gb -o mitocheck_out --organelle plastid
+
 # more threads; skip the tblastn recheck (it runs by default when BLAST+ is installed)
 mitocheck run my_genome.gb -o mitocheck_out -t 4 --no-verify
 ```
+
+In plastid mode every absence is rechecked with tblastn, and the comparison with relatives uses the plastid atlas. For
+parasitic and mycoheterotrophic plants many absences are real losses; read them against the "related genomes" column.
 
 A typical genome takes 10–60 s. When BLAST+ is installed, disputed calls are rechecked with tblastn; without it,
 a gene annotated under another name is reported as not annotated.
@@ -80,6 +87,8 @@ order, otherwise at the group level (angiosperms, gymnosperms, ferns and lycophy
 - An intact reading frame is not proof of function: RNA editing, and transfer of a working copy to the nucleus, are not
   tested.
 - Reference proteins are dominated by angiosperms; very divergent bryophyte genes are found less reliably.
+- Plastid mode: *rps12* is trans-spliced, so its cut-off is lower; *ycf1*, *ycf2* and *accD* vary greatly in length and
+  can be called partial in otherwise normal plastomes.
 
 ## Example
 
@@ -90,17 +99,13 @@ order, otherwise at the group level (angiosperms, gymnosperms, ferns and lycophy
 ## Test
 
 ```bash
-python -m pytest tests/     # needs miniprot on PATH
+python -m pytest tests/     # needs miniprot on PATH (and BLAST+ for the plastid tests' recheck)
 ```
 
 ## Citation
 
-If you use mitocheck, please cite the software and the atlas paper it is based on:
-
-- Ouamou A. mitocheck: check the protein-gene content and annotation of plant mitochondrial genomes (version 0.1.0).
-  Zenodo. https://doi.org/10.5281/zenodo.25105524
-- Ouamou A. Annotation errors and incomplete records inflate gene loss in plant mitochondrial genomes: a verified atlas
-  of 1,684 land-plant mitogenomes. In preparation.
+If you use mitocheck, please cite the software (see `CITATION.cff`; the Zenodo DOI of each release is on the
+release page) and the atlas paper it is based on (Ouamou, in preparation).
 
 ## Licence
 

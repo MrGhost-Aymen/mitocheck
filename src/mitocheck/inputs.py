@@ -42,22 +42,23 @@ def read_fasta(text: str) -> list[tuple[str, str, str]]:
     return out
 
 
-def fasta_to_genbank(name: str, desc: str, seq: str, organism: str, lineage: str, circular: bool) -> str:
+def fasta_to_genbank(name: str, desc: str, seq: str, organism: str, lineage: str, circular: bool,
+                     organelle: str = "mitochondrion") -> str:
     seq = seq.lower()
     topo = "circular" if circular else "linear"
     lines = [
         f"LOCUS       {name} {len(seq)} bp    DNA     {topo} PLN 01-JAN-2000",
-        f"DEFINITION  {desc or organism + ' mitochondrion, sequence from FASTA'}",
+        f"DEFINITION  {desc or organism + ' ' + organelle + ', sequence from FASTA'}",
         f"ACCESSION   {name}",
         f"VERSION     {name}",
         "KEYWORDS    .",
-        f"SOURCE      {organism} mitochondrion",
+        f"SOURCE      {organism} {organelle}",
         f"  ORGANISM  {organism}",
         f"            {lineage.rstrip('.')}.",
         "FEATURES             Location/Qualifiers",
         f"     source          1..{len(seq)}",
         f'                     /organism="{organism}"',
-        '                     /organelle="mitochondrion"',
+        f'                     /organelle="{organelle}"',
         "ORIGIN",
     ]
     for i in range(0, len(seq), 60):
@@ -68,7 +69,8 @@ def fasta_to_genbank(name: str, desc: str, seq: str, organism: str, lineage: str
 
 
 def stage(inputs: list[Path], work: Path, organism: str = "", lineage: str = "", group: str = "",
-          order: str = "", family: str = "", circular: bool = True) -> tuple[Path, list[dict]]:
+          order: str = "", family: str = "", circular: bool = True,
+          organelle: str = "mitochondrion") -> tuple[Path, list[dict]]:
     """Write work/gb/*.gb and work/manifest.tsv; return the manifest path and its rows."""
     gbdir = work / "gb"
     gbdir.mkdir(parents=True, exist_ok=True)
@@ -88,7 +90,7 @@ def stage(inputs: list[Path], work: Path, organism: str = "", lineage: str = "",
         elif stripped.startswith(">"):
             org = organism or "Unknown organism"
             lin = lineage or "Eukaryota; Viridiplantae; Streptophyta; Embryophyta"
-            records = [fasta_to_genbank(safe_name(n), d, s, org, lin, circular) for n, d, s in read_fasta(text)]
+            records = [fasta_to_genbank(safe_name(n), d, s, org, lin, circular, organelle) for n, d, s in read_fasta(text)]
             is_fasta = True
         else:
             raise SystemExit(f"{path}: not a GenBank (LOCUS ...) or FASTA (>...) file")

@@ -1,7 +1,8 @@
-"""mitocheck: check the protein-gene content of plant mitochondrial genomes.
+"""mitocheck: check the protein-gene content of plant mitochondrial and plastid genomes.
 
     mitocheck run genome.gb [more.gb ...] -o report_dir
     mitocheck run assembly.fasta --organism "Artemisia herba-alba" --order Asterales --family Asteraceae -o out
+    mitocheck run plastome.gb --organelle plastid -o report_dir
 """
 from __future__ import annotations
 
@@ -15,15 +16,14 @@ from pathlib import Path
 
 from . import __version__
 from .inputs import stage
+from .organelle import PROFILES
 from .pipeline import (apply_verification, build_annotation_matrix, classify_genes, search_genes,
                        verify_calls)
 from .report import write_outputs
 
-CORE_GENES = ["atp1", "atp4", "atp6", "atp8", "atp9", "ccmB", "ccmC", "ccmFc", "ccmFn", "cob",
-              "cox1", "cox2", "cox3", "matR", "mttB", "nad1", "nad2", "nad3", "nad4", "nad4L",
-              "nad5", "nad6", "nad7", "nad9"]
-# genes in which one alignment frameshift is noise (learned on 1,684 genomes in the atlas)
-ATLAS_FS_TOLERATED = ["nad5", "rps10"]
+CORE_GENES = PROFILES["mitochondrion"]["core"]
+# genes in which one alignment frameshift is noise (learned on the mitochondrial atlas)
+ATLAS_FS_TOLERATED = PROFILES["mitochondrion"]["fs_tolerated"]
 
 
 def data_file(name: str) -> str:
@@ -41,6 +41,7 @@ def log(msg: str) -> None:
 
 
 def cmd_run(args) -> int:
+    prof = PROFILES[args.organelle]
     inputs = [Path(p) for p in args.inputs]
     for p in inputs:
         if not p.exists():
@@ -63,28 +64,34 @@ def cmd_run(args) -> int:
 
     log(f"reading {len(inputs)} input file(s)")
     manifest, rows = stage(inputs, work, organism=args.organism, lineage=args.lineage, group=args.group,
-                           order=args.order, family=args.family, circular=not args.linear)
+                           order=args.order, family=args.family, circular=not args.linear, organelle=args.organelle)
     n_genomes = len({r["genome_id"] for r in rows})
     log(f"{n_genomes} genome(s), {len(rows)} record(s)")
 
-    build_annotation_matrix.main(["--manifest", str(manifest), "--aliases", data_file("gene_aliases.tsv"),
-                                  "--outdir", str(proc), "--all-genomes", "--keep-unannotated"])
-    log("searching 44 protein-coding genes with miniprot")
+    bam = ["--manifest", str(manifest), "--aliases", data_file(prof["aliases"]),
+           "--outdir", str(proc), "--all-genomes", "--keep-unannotated"]
+    if prof["product_map"]:
+        bam += ["--product-map", data_file(prof["product_map"])]
+    build_annotation_matrix.main(bam)
+    log(f"searching {len(prof['order'])} {prof['adjective']} protein-coding genes with miniprot")
     search_genes.main(["--genomes", str(proc / "genomes_selected.tsv"), "--manifest", str(manifest),
-                       "--refs", data_file("reference_proteins.faa"), "--out", str(proc / "search_hits.tsv"),
+                       "--refs", data_file(prof["refs"]), "--out", str(proc / "search_hits.tsv"),
                        "--threads", str(args.threads), "--miniprot", miniprot])
-    cl = ["--processed", str(proc)]
+    cl = ["--processed", str(proc), "--core-genes", *prof["core"], "--min-core", str(prof["min_core"]),
+          "--min-core-small", str(prof["min_core_small"]), "--small-genome-bp", str(prof["small_genome_bp"])]
+    if prof["gene_min_cov"]:
+        cl += ["--gene-min-cov", prof["gene_min_cov"]]
     if n_genomes < 20 or args.atlas_fs_rules:
-        cl += ["--fs-tolerate", *ATLAS_FS_TOLERATED]
+        cl += ["--fs-tolerate", *prof["fs_tolerated"]]
     classify_genes.main(cl)
 
     if args.verify:
         log("checking disputed calls with tblastn")
         v1, v2 = proc / "verify_disputed.tsv", proc / "verify_core_absent.tsv"
         common = ["--results", str(proc), "--gb-dir", str(work / "gb"), "--manifest", str(manifest),
-                  "--refs", data_file("reference_proteins.faa"), "--tblastn", tblastn]
-        for extra, dest in ((["--statuses", "missed_by_annotation", "unannotated_fragment"], v1),
-                            (["--statuses", "absent", "--genes", *CORE_GENES], v2)):
+                  "--refs", data_file(prof["refs"]), "--tblastn", tblastn]
+        absent = ["--statuses", "absent"] + (["--genes", *prof["verify_absent_genes"]] if prof["verify_absent_genes"] else [])
+        for extra, dest in ((["--statuses", "missed_by_annotation", "unannotated_fragment"], v1), (absent, v2)):
             try:
                 verify_calls.main(common + extra + ["--out", str(dest)])
             except SystemExit as e:  # the script exits when no call needs checking
@@ -94,7 +101,7 @@ def cmd_run(args) -> int:
         if done:
             apply_verification.main(["--processed", str(proc), "--verify", *done])
 
-    res = write_outputs(proc, out, rows, __version__, work=work, verified=args.verify)
+    res = write_outputs(proc, out, rows, __version__, work=work, verified=args.verify, organelle=args.organelle)
     if args.keep_work:
         log(f"intermediate files kept in {work}")
     else:
@@ -112,6 +119,8 @@ def main(argv=None) -> int:
     r = sub.add_parser("run", help="Check one or more genomes (one file per genome)")
     r.add_argument("inputs", nargs="+", help="GenBank (.gb/.gbk) or FASTA files; one file = one genome")
     r.add_argument("-o", "--outdir", required=True)
+    r.add_argument("--organelle", default="mitochondrion", choices=sorted(PROFILES),
+                   help="Genome type: mitochondrion (44 genes, default) or plastid (85 genes)")
     r.add_argument("-t", "--threads", type=int, default=2)
     r.add_argument("--no-verify", action="store_true",
                    help="Skip the tblastn recheck of disputed calls (it runs by default when BLAST+ is installed)")

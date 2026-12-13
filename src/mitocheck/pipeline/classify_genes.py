@@ -82,9 +82,15 @@ def main(argv=None) -> None:
     ap.add_argument("--fs-tolerate", nargs="*", default=None,
                     help="Genes in which one frameshift is alignment noise. Default: learned from the data "
                          "(needs >= 5 annotated copies per gene); give a list to fix it, e.g. for one genome")
+    ap.add_argument("--gene-min-cov", default="",
+                    help="Per-gene full-length coverage cut, e.g. rps12:0.55 (trans-spliced: exon 1 is often missed)")
+    ap.add_argument("--core-genes", nargs="*", default=None,
+                    help="Genes used to judge completeness (default: the 24 mitochondrial core genes)")
     ap.add_argument("--min-refs-missed", type=int, default=2,
                     help="Reference proteins (>=50%% coverage) needed to call missed_by_annotation")
     args = ap.parse_args(argv)
+    gene_min_cov = {k: float(v) for k, v in (x.split(":") for x in args.gene_min_cov.split(",") if x)}
+    core_genes = args.core_genes if args.core_genes else CORE_GENES
 
     proc = Path(args.processed)
     hits_path = Path(args.hits) if args.hits else proc / "search_hits.tsv"
@@ -135,8 +141,9 @@ def main(argv=None) -> None:
             nref = int(h["n_refs_50"]) if h else 0
             convincing = pos >= args.min_pos
             disrupted = fs > fs_tolerance[g] or (st > 0 and not edit_tolerant)
-            full = convincing and cov >= args.min_cov_intact
-            partial = convincing and args.min_cov_partial <= cov < args.min_cov_intact
+            cut = gene_min_cov.get(g, args.min_cov_intact)
+            full = convincing and cov >= cut
+            partial = convincing and args.min_cov_partial <= cov < cut
 
             ptd = float(h.get("plastid_like_frac", 0) or 0) >= args.min_plastid_frac if h else False
             if ptd and (full or partial):
@@ -219,18 +226,18 @@ def main(argv=None) -> None:
             gid = a["genome_id"]
             if gid not in st_by:
                 continue
-            missing = [c for c in CORE_GENES if c in st_by[gid] and st_by[gid][c] == "absent"]
-            found = len(CORE_GENES) - len(missing)
+            missing = [c for c in core_genes if c in st_by[gid] and st_by[gid][c] == "absent"]
+            found = len(core_genes) - len(missing)
             length = int(a["total_length_bp"] or 0)
             if found < args.min_core or (found < args.min_core_small and length < args.small_genome_bp):
                 flag = "incomplete"
                 n_incomplete += 1
-            elif found < len(CORE_GENES) - 2:
+            elif found < len(core_genes) - 2:
                 flag = "check"
             else:
                 flag = "complete"
             w.writerow([gid, a["organism"], a["group"], a["order"], a["family"], length, a["n_parts"],
-                        found, len(CORE_GENES), ",".join(missing), flag])
+                        found, len(core_genes), ",".join(missing), flag])
 
     tot = Counter(r["status"] for r in long_rows)
     n_gen = len(wide_rows)

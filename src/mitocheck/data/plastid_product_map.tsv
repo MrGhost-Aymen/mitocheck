@@ -1,0 +1,56 @@
+pattern	gene
+photosystem II protein D1|photosystem II reaction center protein D1	psbA
+photosystem II CP47|photosystem II 47 kDa	psbB
+photosystem II CP43|photosystem II 44 kDa	psbC
+photosystem II protein D2|photosystem II reaction center protein D2	psbD
+cytochrome b559 alpha|cytochrome b-559 alpha	psbE
+cytochrome b559 beta|cytochrome b-559 beta	psbF
+photosystem II (reaction center )?protein H\b|photosystem II phosphoprotein	psbH
+photosystem II (reaction center )?protein I\b	psbI
+photosystem II (reaction center )?protein J\b	psbJ
+photosystem II (reaction center )?protein K\b	psbK
+photosystem II (reaction center )?protein L\b	psbL
+photosystem II (reaction center )?protein M\b	psbM
+photosystem II (reaction center )?protein N\b	psbN
+photosystem II (reaction center )?protein T\b	psbT
+photosystem II (reaction center )?protein Z\b	psbZ
+photosystem I P700 (chlorophyll a )?apoprotein A1	psaA
+photosystem I P700 (chlorophyll a )?apoprotein A2	psaB
+photosystem I subunit VII|photosystem I iron-sulfur center	psaC
+photosystem I (reaction center )?subunit VIII	psaI
+photosystem I (reaction center )?subunit IX	psaJ
+photosystem I (reaction center )?subunit XII	psaM
+cytochrome f\b	petA
+cytochrome b6\b(?!/)	petB
+cytochrome b6/f complex subunit IV	petD
+cytochrome b6/f complex subunit V\b	petG
+cytochrome b6/f complex subunit VI\b	petL
+cytochrome b6/f complex subunit VIII	petN
+ATP synthase CF1 alpha	atpA
+ATP synthase CF1 beta	atpB
+ATP synthase CF1 epsilon	atpE
+ATP synthase CF0 B\b|ATP synthase CF0 subunit I\b	atpF
+ATP synthase CF0 C\b|ATP synthase CF0 subunit III	atpH
+ATP synthase CF0 A\b|ATP synthase CF0 subunit IV	atpI
+NAD\(P\)H-quinone oxidoreductase subunit 1\b	ndhA
+NAD\(P\)H-quinone oxidoreductase subunit 2\b	ndhB
+NAD\(P\)H-quinone oxidoreductase subunit 3\b	ndhC
+NAD\(P\)H-quinone oxidoreductase subunit 4\b	ndhD
+NAD\(P\)H-quinone oxidoreductase subunit 4L	ndhE
+NAD\(P\)H-quinone oxidoreductase subunit 5\b	ndhF
+NAD\(P\)H-quinone oxidoreductase subunit 6\b	ndhG
+NAD\(P\)H-quinone oxidoreductase subunit H\b	ndhH
+NAD\(P\)H-quinone oxidoreductase subunit I\b	ndhI
+NAD\(P\)H-quinone oxidoreductase subunit J\b	ndhJ
+NAD\(P\)H-quinone oxidoreductase subunit K\b	ndhK
+ribulose[- ]1,5-bisphosphate carboxylase.*large	rbcL
+RNA polymerase alpha	rpoA
+RNA polymerase beta subunit|RNA polymerase beta chain	rpoB
+RNA polymerase beta' subunit\b|RNA polymerase beta' chain	rpoC1
+RNA polymerase beta'' subunit|RNA polymerase beta'' chain	rpoC2
+ATP-dependent Clp protease proteolytic	clpP
+maturase K	matK
+translation(al)? initiation factor 1|translation initiation factor IF-1	infA
+acetyl-CoA carboxylase.*beta|acetyl-CoA carboxylase carboxyltransferase	accD
+cytochrome c (biogenesis|heme attachment) protein|c-type cytochrome synthesis	ccsA
+envelope membrane protein	cemA

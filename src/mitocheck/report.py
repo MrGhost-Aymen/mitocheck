@@ -9,12 +9,9 @@ from importlib import resources
 from pathlib import Path
 
 from .cdscheck import check_genome
+from .organelle import PROFILES
 
-GENE_ORDER = ["atp1", "atp4", "atp6", "atp8", "atp9", "cob", "cox1", "cox2", "cox3",
-              "nad1", "nad2", "nad3", "nad4", "nad4L", "nad5", "nad6", "nad7", "nad9",
-              "ccmB", "ccmC", "ccmFc", "ccmFn", "matR", "mttB", "sdh3", "sdh4",
-              "rpl2", "rpl5", "rpl6", "rpl10", "rpl16", "rps1", "rps2", "rps3", "rps4", "rps7", "rps8",
-              "rps10", "rps11", "rps12", "rps13", "rps14", "rps19", "rtl"]
+GENE_ORDER = PROFILES["mitochondrion"]["order"]
 
 CATEGORY = {
     "annotated_intact": "present, annotated",
@@ -48,9 +45,9 @@ def read_tsv(path: Path) -> list[dict]:
         return list(csv.DictReader(fh, delimiter="\t"))
 
 
-def load_expectations() -> dict:
+def load_expectations(organelle: str = "mitochondrion") -> dict:
     exp = defaultdict(dict)
-    with resources.files("mitocheck.data").joinpath("expectations.tsv").open(encoding="utf-8") as fh:
+    with resources.files("mitocheck.data").joinpath(PROFILES[organelle]["expectations"]).open(encoding="utf-8") as fh:
         for r in csv.DictReader(fh, delimiter="\t"):
             exp[(r["level"], r["taxon"])][r["gene"]] = (int(r["n_genomes"]), float(r["working_frac"]))
     return exp
@@ -110,7 +107,7 @@ def issue_for(cat: str, status: str, frac, n, fasta_mode: bool, loci: str, cds=N
 
 
 def write_outputs(proc: Path, outdir: Path, rows_manifest: list[dict], tool_version: str, work: Path | None = None,
-                  verified: bool = True) -> dict:
+                  verified: bool = True, organelle: str = "mitochondrion") -> dict:
     calls = read_tsv(proc / "gene_status.tsv")
     quality = {r["genome_id"]: r for r in read_tsv(proc / "genome_quality.tsv")}
     fasta_ids = {r["genome_id"] for r in rows_manifest if r.get("input_type") == "fasta"}
@@ -120,7 +117,7 @@ def write_outputs(proc: Path, outdir: Path, rows_manifest: list[dict], tool_vers
                                               "family": r["family"], "accessions": [], "length": 0})
         m["accessions"].append(r["accession"])
         m["length"] += int(r["length_bp"] or 0)
-    exp = load_expectations()
+    exp = load_expectations(organelle)
 
     # names of the features found at mislabelled loci (from the tblastn recheck)
     found_as = {}
@@ -143,7 +140,7 @@ def write_outputs(proc: Path, outdir: Path, rows_manifest: list[dict], tool_vers
             files[r["genome_id"]].append(work / r["file"])
         for gid, genes in disrupted.items():
             try:
-                cds_checks[gid] = check_genome(files[gid], genes)
+                cds_checks[gid] = check_genome(files[gid], genes, organelle)
             except Exception as ex:  # never let the check stop the report
                 print(f"[mitocheck] CDS check skipped for {gid}: {ex}")
 
@@ -218,12 +215,15 @@ def write_outputs(proc: Path, outdir: Path, rows_manifest: list[dict], tool_vers
         w.writeheader()
         w.writerows(summary)
 
-    write_html(outdir / "mitocheck_report.html", summary, by_genome, tool_version)
+    write_html(outdir / "mitocheck_report.html", summary, by_genome, tool_version, organelle)
     return {"genomes": len(summary), "issues_high": sum(s["high_issues"] for s in summary)}
 
 
-def write_html(path: Path, summary: list[dict], by_genome: dict, tool_version: str) -> None:
+def write_html(path: Path, summary: list[dict], by_genome: dict, tool_version: str,
+               organelle: str = "mitochondrion") -> None:
     e = html.escape
+    prof = PROFILES[organelle]
+    order = prof["order"]
     legend = "".join(f'<span class="lg"><i style="background:{c}"></i>{e(k)}</span>' for k, c in COLOURS.items())
     parts = [f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>mitocheck report</title>
 <style>
@@ -238,9 +238,8 @@ th{{background:#f4f4f4}} .grid{{display:grid;grid-template-columns:repeat(9,1fr)
 .muted{{color:#666;font-size:12px}} .wrap{{overflow-x:auto}} .wrap table{{font-size:12px}}
 </style></head><body>
 <h1>mitocheck report</h1>
-<p class="muted">mitocheck {e(tool_version)}. Gene calls come from a miniprot search against 1,069 mitochondrial reference proteins and
-425 plastid decoys; "related genomes" are the verified calls of the land-plant mitochondrial gene-loss atlas. A red outline marks a gene
-with a HIGH issue.</p>
+<p class="muted">mitocheck {e(tool_version)}, {e(organelle)} mode. Gene calls come from a miniprot search against {e(prof["ref_text"])};
+"related genomes" are the verified calls of {e(prof["atlas_text"])}. A red outline marks a gene with a HIGH issue.</p>
 <h2>Summary</h2><div class="wrap"><table><tr>"""]
     if summary:
         parts.append("".join(f"<th>{e(k)}</th>" for k in summary[0]) + "</tr>")
@@ -254,7 +253,7 @@ with a HIGH issue.</p>
         parts.append(f"<p class='muted'>{e(s['input'])} input, {s['n_records']} record(s), {s['length_bp']} bp; "
                      f"core genes {e(s['core_genes_found'])} ({e(s['completeness'])}); compared to {e(s['compared_to'] or 'no reference')}</p>")
         parts.append(f"<div>{legend}</div><div class='grid'>")
-        for g in GENE_ORDER:
+        for g in order:
             r = genes.get(g)
             if not r:
                 continue
@@ -266,7 +265,7 @@ with a HIGH issue.</p>
         parts.append("</div>")
         iss = [r for r in genes.values() if r["issue_level"]]
         if iss:
-            iss.sort(key=lambda r: ({"HIGH": 0, "CHECK": 1, "INFO": 2}[r["issue_level"]], GENE_ORDER.index(r["gene"]) if r["gene"] in GENE_ORDER else 99))
+            iss.sort(key=lambda r: ({"HIGH": 0, "CHECK": 1, "INFO": 2}[r["issue_level"]], order.index(r["gene"]) if r["gene"] in order else 99))
             parts.append("<table><tr><th>Level</th><th>Gene</th><th>Finding</th></tr>")
             for r in iss:
                 parts.append(f"<tr><td class='{r['issue_level']}'>{r['issue_level']}</td><td><i>{e(r['gene'])}</i></td><td>{e(r['issue'])}</td></tr>")

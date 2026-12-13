@@ -12,7 +12,8 @@ from collections import defaultdict
 from importlib import resources
 from pathlib import Path
 
-from .pipeline.build_annotation_matrix import load_aliases, name_from_product, normalise
+from .organelle import PROFILES
+from .pipeline.build_annotation_matrix import load_aliases, load_product_map, name_from_product, normalise
 
 BASES = "TCAG"
 AA = "FFLLSSSSYY**CC*WLLLLPPPPHHQQRRRRIIIMTTTTNNKKSSRRVVVVAAAADDEEGGGG"
@@ -96,15 +97,14 @@ def extract(loc: str, acc: str, seqs: dict) -> str | None:
     return walk(loc)
 
 
-_REF_LEN = None
+_REF_LEN: dict = {}
 
 
-def reference_lengths() -> dict:
-    global _REF_LEN
-    if _REF_LEN is None:
+def reference_lengths(organelle: str = "mitochondrion") -> dict:
+    if organelle not in _REF_LEN:
         lens = defaultdict(list)
         name, n = None, 0
-        with resources.files("mitocheck.data").joinpath("reference_proteins.faa").open(encoding="utf-8") as fh:
+        with resources.files("mitocheck.data").joinpath(PROFILES[organelle]["refs"]).open(encoding="utf-8") as fh:
             for ln in fh:
                 if ln.startswith(">"):
                     if name:
@@ -115,17 +115,19 @@ def reference_lengths() -> dict:
                     n += len(ln.strip())
             if name:
                 lens[name].append(n)
-        _REF_LEN = {g: statistics.median(v) for g, v in lens.items()}
-    return _REF_LEN
+        _REF_LEN[organelle] = {g: statistics.median(v) for g, v in lens.items()}
+    return _REF_LEN[organelle]
 
 
-def check_genome(gb_files: list[Path], genes: set[str]) -> dict:
+def check_genome(gb_files: list[Path], genes: set[str], organelle: str = "mitochondrion") -> dict:
     """{gene: {"verdict", "aa_len", "ratio", "internal_stops"}} for the best annotated copy of each gene."""
-    alias, _, _ = load_aliases(Path(str(resources.files("mitocheck.data").joinpath("gene_aliases.tsv"))))
+    prof = PROFILES[organelle]
+    alias, _, _ = load_aliases(Path(str(resources.files("mitocheck.data").joinpath(prof["aliases"]))))
+    load_product_map(str(resources.files("mitocheck.data").joinpath(prof["product_map"])) if prof["product_map"] else None)
     records = [r for f in gb_files for r in parse_gb(f.read_text(encoding="utf-8", errors="replace"))]
     seqs = {acc: seq for acc, seq, _ in records}
     seqs.update({acc.split(".")[0]: seq for acc, seq, _ in records})
-    ref = reference_lengths()
+    ref = reference_lengths(organelle)
     best = {}
     for acc, _seq, feats in records:
         for key, loc, q in feats:

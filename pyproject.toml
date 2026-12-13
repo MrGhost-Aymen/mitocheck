@@ -4,13 +4,13 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "mitocheck"
-version = "0.1.0"
-description = "Check the protein-gene content and annotation of plant mitochondrial genomes"
+version = "0.2.0"
+description = "Check the protein-gene content and annotation of plant mitochondrial and plastid genomes"
 readme = "README.md"
 requires-python = ">=3.9"
 license = { text = "MIT" }
 authors = [{ name = "Aymen Ouamou", email = "ouamoa@gmail.com" }]
-keywords = ["mitochondrial genome", "plant", "annotation", "gene loss", "bioinformatics"]
+keywords = ["mitochondrial genome", "plastid genome", "chloroplast", "plant", "annotation", "gene loss", "bioinformatics"]
 classifiers = [
     "Programming Language :: Python :: 3",
     "License :: OSI Approved :: MIT License",
