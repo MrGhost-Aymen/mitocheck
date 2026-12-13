@@ -1,6 +1,7 @@
 # mitocheck
 
 [![tests](https://github.com/MrGhost-Aymen/mitocheck/actions/workflows/tests.yml/badge.svg)](https://github.com/MrGhost-Aymen/mitocheck/actions/workflows/tests.yml)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25168016.svg)](https://doi.org/10.5281/zenodo.25168016)
 
 Check the protein-coding gene content of plant mitochondrial and plastid (chloroplast) genomes before you submit them,
 or before you use public ones in a comparative study.
@@ -104,8 +105,13 @@ python -m pytest tests/     # needs miniprot on PATH (and BLAST+ for the plastid
 
 ## Citation
 
-If you use mitocheck, please cite the software (see `CITATION.cff`; the Zenodo DOI of each release is on the
-release page) and the atlas paper it is based on (Ouamou, in preparation).
+If you use mitocheck, please cite the software and the atlas paper it is based on (Ouamou, in preparation):
+
+> Ouamou A. mitocheck: check the protein-gene content and annotation of plant mitochondrial and plastid genomes.
+> Version 0.2.0. Zenodo; 2026. https://doi.org/10.5281/zenodo.25168016
+
+Version 0.1.0 (mitochondrial mode only) is https://doi.org/10.5281/zenodo.25105524. `CITATION.cff` holds the same
+details for GitHub's "Cite this repository" button.
 
 ## Licence
 
