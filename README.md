@@ -16,6 +16,9 @@ It reports:
 - **pseudogenes and fragments**
 - **unexpected absences**: a gene is missing although most related genomes keep it (for example "sdh3 is absent, but 95% of
   62 Lamiales genomes keep it")
+- **annotated remnants of lost genes**: a short annotated copy of a gene that most related genomes have lost
+- **records from the wrong lineage** (mitochondrial mode): a genome whose genes match proteins of another lineage, a
+  sign of misidentified or contaminated material
 
 It works on annotated GenBank files and on plain FASTA assemblies (then it acts as a light gene-content annotator).
 

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "mitocheck"
-version = "0.2.0"
+version = "0.3.0"
 description = "Check the protein-gene content and annotation of plant mitochondrial and plastid genomes"
 readme = "README.md"
 requires-python = ">=3.9"

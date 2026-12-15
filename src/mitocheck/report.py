@@ -40,6 +40,42 @@ COLOURS = {
 }
 
 
+MONOCOT_ORDERS = {"Acorales", "Alismatales", "Petrosaviales", "Dioscoreales", "Pandanales", "Liliales", "Asparagales",
+                  "Arecales", "Commelinales", "Zingiberales", "Poales"}
+EARLY_ANGIOSPERM_ORDERS = {"Amborellales", "Nymphaeales", "Austrobaileyales", "Chloranthales", "Magnoliales", "Laurales",
+                           "Canellales", "Piperales", "Ceratophyllales"}
+# a genome is flagged when fewer of its genes than this best match reference proteins of its own lineage
+# (about the 1st percentile of each lineage in the verified mitochondrial atlas); lineages with few
+# reference genomes (gymnosperms, ferns, early angiosperms) are not judged
+LINEAGE_MIN_SHARE = {"monocot": 0.15, "eudicot": 0.30, "bryophyte": 0.40}
+LINEAGE_MIN_GENES = 15
+
+
+def lineage_of(group: str, order: str) -> str:
+    if group != "angiosperm":
+        return group
+    if order in MONOCOT_ORDERS:
+        return "monocot"
+    if not order or order in EARLY_ANGIOSPERM_ORDERS or order == "unknown":
+        return "other_angiosperm"
+    return "eudicot"
+
+
+def lineage_check(calls: list[dict], group: str, order: str):
+    """(share, n, most_common_other) for genes whose best reference comes from the genome's own lineage."""
+    own = lineage_of(group or "", (order or "").strip())
+    hits = []
+    for c in calls:
+        f = (c.get("best_ref") or "").split("|")
+        if len(f) > 3 and c["status"] in ("annotated_intact", "missed_by_annotation", "mislabelled"):
+            hits.append(lineage_of(f[2], f[3]))
+    if not hits:
+        return own, None, 0, ""
+    others = [h for h in hits if h != own]
+    top = max(set(others), key=others.count) if others else ""
+    return own, sum(h == own for h in hits) / len(hits), len(hits), top
+
+
 def read_tsv(path: Path) -> list[dict]:
     with open(path, encoding="utf-8") as fh:
         return list(csv.DictReader(fh, delimiter="\t"))
@@ -63,9 +99,13 @@ def pick_reference(exp: dict, family: str, order: str, group: str, min_n: int = 
 
 
 def issue_for(cat: str, status: str, frac, n, fasta_mode: bool, loci: str, cds=None,
-              editing: bool = False, other_name: str = "", verified: bool = True) -> tuple[str, str]:
+              editing: bool = False, other_name: str = "", verified: bool = True, cov=None) -> tuple[str, str]:
     """(level, message) for one call; level is HIGH, CHECK, INFO or ''."""
     where = f" at {loci}" if loci else ""
+    if (status in ("annotated_intact", "annotated_disrupted", "annotated_partial") and cov is not None and cov < 0.7
+            and frac is not None and n >= 5 and frac <= 0.25):
+        return "CHECK", (f"Annotated copy aligns over only {cov:.0%} of the protein, and only {frac:.0%} of {n} related "
+                         "genomes keep a working copy: likely a remnant of a lost gene, check before counting it as present")
     if status == "annotated_disrupted" and cds:
         r = cds["ratio"]
         size = f" ({r:.0%} of the typical protein length)" if r is not None else ""
@@ -158,7 +198,13 @@ def write_outputs(proc: Path, outdir: Path, rows_manifest: list[dict], tool_vers
         loci = c.get("loci", "")
         cds = cds_checks.get(gid, {}).get(gene)
         editing = m.get("group") == "fern_lycophyte" or "cerot" in (m.get("order") or "").lower()
-        lev, msg = issue_for(cat, status, frac, n, fasta_mode, loci, cds, editing, found_as.get((gid, gene), ""), verified)
+        try:
+            cov = float(c.get("cov") or "nan")
+            cov = None if cov != cov else cov
+        except ValueError:
+            cov = None
+        lev, msg = issue_for(cat, status, frac, n, fasta_mode, loci, cds, editing, found_as.get((gid, gene), ""),
+                             verified, cov)
         if status == "annotated_disrupted" and cds and cds["verdict"] == "clean":
             cat = "present, annotated"
         row = {"genome_id": gid, "organism": m.get("organism", c.get("organism", "")), "gene": gene,
@@ -182,6 +228,27 @@ def write_outputs(proc: Path, outdir: Path, rows_manifest: list[dict], tool_vers
                     seqid, s, e, strand = mm.groups()
                     gff.append(f"{seqid}\tmitocheck\tgene\t{s}\t{e}\t.\t{strand}\t.\t"
                                f"ID={gid}_{gene}_{k + 1};Name={gene};mitocheck_status={status}")
+
+    # whole-genome check: do the genes look like those of the stated lineage?
+    lineage = {}
+    if organelle == "mitochondrion":
+        per_genome = defaultdict(list)
+        for c in calls:
+            per_genome[c["genome_id"]].append(c)
+        for gid, cs in per_genome.items():
+            m = meta.get(gid, {})
+            own, share, n_hits, top = lineage_check(cs, m.get("group", ""), m.get("order", ""))
+            lineage[gid] = "" if share is None else f"{share:.2f} of {n_hits} genes ({own})"
+            cut = LINEAGE_MIN_SHARE.get(own)
+            if cut is not None and share is not None and n_hits >= LINEAGE_MIN_GENES and share < cut:
+                row = {k: "" for k in (out_rows[0] if out_rows else {})}
+                row.update({"genome_id": gid, "organism": m.get("organism", ""), "gene": "(whole genome)",
+                            "status": "lineage_mismatch", "category": "", "issue_level": "HIGH",
+                            "issue": (f"Only {share:.0%} of {n_hits} genes match reference proteins of the stated lineage "
+                                      f"({own}) best; most others match {top}: the record may be misidentified or "
+                                      "contaminated, check the source material")})
+                issues.append(row)
+                by_genome[gid]["(whole genome)"] = row
 
     cols = list(out_rows[0].keys()) if out_rows else []
     for name, data in (("mitocheck_calls.tsv", out_rows), ("mitocheck_issues.tsv", issues)):
@@ -209,6 +276,7 @@ def write_outputs(proc: Path, outdir: Path, rows_manifest: list[dict], tool_vers
             "high_issues": sum(1 for r in genes.values() if r["issue_level"] == "HIGH"),
             "check_issues": sum(1 for r in genes.values() if r["issue_level"] == "CHECK"),
             "compared_to": next((r["compared_to"] for r in genes.values() if r["compared_to"]), ""),
+            "lineage_match": lineage.get(gid, ""),
         })
     with open(outdir / "mitocheck_summary.tsv", "w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=list(summary[0].keys()) if summary else ["genome_id"], delimiter="\t")

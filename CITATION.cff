@@ -1,9 +1,8 @@
 cff-version: 1.2.0
 message: "If you use mitocheck, please cite it as below."
 title: "mitocheck: check the protein-gene content and annotation of plant mitochondrial and plastid genomes"
-version: 0.2.0
-date-released: 2026-12-13
-doi: 10.5281/zenodo.25168016
+version: 0.3.0
+date-released: 2026-12-15
 license: MIT
 repository-code: "https://github.com/MrGhost-Aymen/mitocheck"
 url: "https://orgenomics.org"
